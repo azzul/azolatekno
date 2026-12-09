@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class KategoriUtamaResource extends Resource
 {
+    protected static bool $shouldRegisterNavigation = false;
     protected static ?string $model = KategoriUtama::class;
 
     protected static ?string $navigationIcon = 'heroicon-s-rectangle-stack';

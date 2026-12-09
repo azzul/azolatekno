@@ -19,6 +19,7 @@ use Carbon\Carbon;
 
 class KontenKategoriResource extends Resource
 {
+    protected static bool $shouldRegisterNavigation = false;
     protected static ?string $model = KontenKategori::class;
 
     protected static ?string $navigationIcon = 'heroicon-s-bars-3-bottom-left';

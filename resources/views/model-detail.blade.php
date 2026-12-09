@@ -48,6 +48,7 @@
   "provider": {
     "@type": "Organization",
     "name": "Azolatekno",
+    "sameAs": {!! json_encode(config('site.same_as'), JSON_UNESCAPED_SLASHES) !!},
     "url": "https://azolatekno.com",
     "telephone": "+6285129370703",
     "address": {
@@ -122,13 +123,40 @@
 <section class="container-app py-16 sm:py-20">
     <div class="grid gap-10 lg:grid-cols-3">
         <div class="lg:col-span-2">
-            <div class="reveal aspect-[16/9] w-full overflow-hidden rounded-3xl bg-ink-100">
+            <div class="reveal aspect-[40/21] w-full overflow-hidden rounded-3xl bg-ink-100">
                 <x-product-image :product="$product" class="h-full w-full object-cover" />
             </div>
 
+            @php
+                $serviceGallery = $product->gallery ?? [];
+                if (is_string($serviceGallery)) {
+                    $serviceGallery = json_decode($serviceGallery, true) ?? [];
+                }
+                $descParts = split_html_before_faq(clean_dashes($product->long_desc));
+            @endphp
+
             <article class="reveal prose prose-slate mt-10 max-w-none prose-headings:font-display prose-headings:font-medium prose-headings:text-ink-900 prose-a:text-brand-700 prose-strong:text-ink-900">
-                {!! $product->long_desc !!}
+                {!! $descParts['before'] !!}
             </article>
+
+            @include('partials.service-gallery', [
+                'galleryItems' => $serviceGallery,
+                'contextName' => $product->nama_produk,
+                'subtitle' => 'Dokumentasi hasil pengerjaan, dashboard performa, dan portofolio nyata untuk layanan ' . $product->nama_produk . '.',
+            ])
+
+            @if ($descParts['after'] !== '')
+                <article class="reveal prose prose-slate mt-6 max-w-none prose-headings:font-display prose-headings:font-medium prose-headings:text-ink-900 prose-a:text-brand-700 prose-strong:text-ink-900">
+                    {!! $descParts['after'] !!}
+                </article>
+            @endif
+
+            @if (in_array($product->slug_produk, ['paket-web-hosting-seo', 'jasa-pembuatan-website']))
+                <x-affiliate-jagoanhosting
+                    title="Ingin Kelola Server Hosting Sendiri?"
+                    description="Jika Anda ingin berlangganan server hosting sendiri untuk website bisnis Anda, kami merekomendasikan Cloud Hosting Jagoan Hosting dengan cPanel & LiteSpeed. Dapatkan diskon ekstra 10% dengan kode promo Azolatekno."
+                />
+            @endif
         </div>
 
         <aside class="lg:col-span-1">
@@ -148,6 +176,10 @@
                     <p>&bull; Dikerjakan tim Azolatekno sejak 2018</p>
                     <p>&bull; Rating 5,0 di Google Maps</p>
                 </div>
+
+                @if (in_array($product->slug_produk, ['paket-web-hosting-seo', 'jasa-pembuatan-website']))
+                    <x-affiliate-jagoanhosting variant="sidebar" />
+                @endif
             </div>
         </aside>
     </div>
@@ -164,7 +196,7 @@
         <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ($recomendations->where('slug_produk', '!=', $product->slug_produk)->take(3) as $i => $rec)
                 <a href="{{ url('/layanan/' . $rec->slug_produk) }}" class="reveal card group flex flex-col overflow-hidden" style="transition-delay: {{ ($i % 3) * 100 }}ms">
-                    <div class="aspect-[16/10] w-full overflow-hidden bg-ink-100">
+                    <div class="aspect-[40/21] w-full overflow-hidden bg-ink-100">
                         <x-product-image :product="$rec" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                     </div>
                     <div class="p-6">
@@ -190,5 +222,53 @@
         </div>
     </div>
 </section>
+
+@if (!empty($serviceGallery) && count($serviceGallery) > 0)
+<div id="custom-gallery-lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center bg-ink-950/90 p-4 sm:p-10" role="dialog" aria-modal="true">
+    <button type="button" id="custom-gallery-close" aria-label="Tutup" class="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <div class="flex max-h-full max-w-4xl flex-col items-center">
+        <img id="custom-gallery-lightbox-img" src="" alt="" class="max-h-[80vh] w-auto rounded-xl object-contain shadow-2xl">
+        <p id="custom-gallery-lightbox-caption" class="mt-3 text-center text-sm font-medium text-white/90"></p>
+    </div>
+</div>
+
+@push('scripts-bottom')
+<script>
+(function () {
+    var lightbox = document.getElementById('custom-gallery-lightbox');
+    if (!lightbox) return;
+    var lightboxImg = document.getElementById('custom-gallery-lightbox-img');
+    var lightboxCaption = document.getElementById('custom-gallery-lightbox-caption');
+    var closeBtn = document.getElementById('custom-gallery-close');
+
+    document.querySelectorAll('.custom-gallery-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            lightboxImg.src = btn.dataset.full;
+            lightboxCaption.textContent = btn.dataset.caption || '';
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+        });
+    });
+
+    function closeLightbox() {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+        lightboxImg.src = '';
+        lightboxCaption.textContent = '';
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeLightbox();
+    });
+})();
+</script>
+@endpush
+@endif
 
 @endsection

@@ -1,6 +1,10 @@
 @extends('layouts.app')
 
 @push('json-ld')
+@include('partials.schema-site')
+@endpush
+
+@push('json-ld')
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -70,6 +74,13 @@
                 <a href="{{ $waHref }}" target="_blank" rel="nofollow noopener noreferrer" class="btn-primary mt-4 w-full">
                     Konsultasi via WhatsApp
                 </a>
+            </div>
+
+            <div class="mt-6 border-t border-ink-100 pt-6">
+                <span class="eyebrow w-fit">Media Sosial</span>
+                <div class="mt-4">
+                    @include('partials.social-links', ['variant' => 'card', 'withLabel' => true])
+                </div>
             </div>
 
             <p class="mt-6 flex-1 text-sm italic leading-relaxed text-ink-400">

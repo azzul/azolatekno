@@ -18,13 +18,22 @@ class Produk extends Model
         'kode_produk',
         'nama_produk',
         'image_produk',
+        'spesifikasi',
         'long_desc',
         'short_desc',
         'slug_produk',
         'id_brand',
         'is_available',
+        'gallery',
+        'judul_meta',
+        'desc_meta',
+        'keyword',
         'created_at',
         'updated_at',
+    ];
+
+    protected $casts = [
+        'gallery' => 'array',
     ];
 
     /**

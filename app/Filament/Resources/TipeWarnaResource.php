@@ -17,6 +17,7 @@ use Filament\Tables\Columns\TextColumn;
 
 class TipeWarnaResource extends Resource
 {
+    protected static bool $shouldRegisterNavigation = false;
     protected static ?string $model = TipeWarna::class;
 
     protected static ?string $navigationIcon = 'heroicon-s-rectangle-stack';

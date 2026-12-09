@@ -15,6 +15,7 @@ use Filament\Tables\Filters\Filter;
 
 class KontenResource extends Resource
 {
+    protected static bool $shouldRegisterNavigation = false;
     protected static ?string $model = Konten::class;
     protected static ?string $navigationIcon = 'heroicon-o-document-text';
     protected static ?string $navigationLabel = 'Konten';

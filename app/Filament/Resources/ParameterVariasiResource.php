@@ -15,6 +15,7 @@ use Filament\Tables\Filters\SelectFilter;
 
 class ParameterVariasiResource extends Resource
 {
+    protected static bool $shouldRegisterNavigation = false;
     protected static ?string $model = ParameterVariasi::class;
     protected static ?string $navigationIcon = 'heroicon-s-archive-box';
     protected static ?string $navigationGroup = 'Manajemen Produk';

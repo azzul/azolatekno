@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <meta name="robots" content="index,follow">
-   <link rel="canonical" href="{{ request()->url() }}">
-   <link rel="alternate" href="{{ request()->url() }}" hreflang="id" />
+   <link rel="canonical" href="{{ config('app.canonical_url') . request()->getPathInfo() }}">
+   <link rel="alternate" href="{{ config('app.canonical_url') . request()->getPathInfo() }}" hreflang="id" />
     <title>{{ $meta->title ?? 'Default Title' }}</title>
      <meta name="description" content="{{ $meta->description ?? '' }}">
     <meta name="keywords" content="{{ $meta->keywords ?? '' }}">
@@ -14,12 +14,12 @@
     <meta property="og:image" content="{{ asset($meta->og_image ?? 'img/default-og-image.jpg') }}">
     <meta property="og:type" content="website"> <!-- Default: website -->
      <meta property="og:site_name" content="Azolatekno">
-    <meta property="og:url" content="{{ url()->current() }}"> <!-- Dynamic current URL -->
+    <meta property="og:url" content="{{ config('app.canonical_url') . request()->getPathInfo() }}"> <!-- Dynamic current URL -->
     <meta name="twitter:card" content="summary_large_image"> <!-- Card type -->
     <meta name="twitter:title" content="{{ $meta->og_title }}"> <!-- Matches og:title -->
     <meta name="twitter:description" content="{{ $meta->og_description ?? '' }}"> <!-- Matches og:description -->
     <meta name="twitter:image" content="{{ asset($meta->og_image ?? 'img/default-og-image.jpg') }}">
-    <meta name="twitter:url" content="{{ url()->current() }}"> <!-- Dynamic current URL -->
+    <meta name="twitter:url" content="{{ config('app.canonical_url') . request()->getPathInfo() }}"> <!-- Dynamic current URL -->
     <link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link rel="shortcut icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
@@ -112,7 +112,7 @@
   ],
   "priceRange": "Rp500.000 - Rp25.000.000",
   "openingHours": [
-    "Mo-Su 08:00-22:00"
+    "Mo-Sa 08:00-21:00"
   ]
 }
 </script>
@@ -176,7 +176,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     @include('partials.footer')
      <script>
          document.addEventListener('DOMContentLoaded', function () {
-    const waNumber = '6287733930143';
+    const waNumber = '6285129370703';
     const marketingMessage = 'Halo admin Azolatekno, saya mau tanya jasa azolatekno. Saya dapat info dari https://azolatekno.com';
 
     function openWA() {

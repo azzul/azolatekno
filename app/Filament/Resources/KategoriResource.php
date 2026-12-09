@@ -22,7 +22,7 @@ use Carbon\Carbon;
 
 class KategoriResource extends Resource
 {
-
+    protected static bool $shouldRegisterNavigation = false;
     protected static ?string $model = Kategori::class;
 
     protected static ?string $navigationIcon = 'heroicon-s-document-duplicate';

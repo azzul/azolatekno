@@ -1,6 +1,10 @@
 @extends('layouts.app')
 
 @push('json-ld')
+@include('partials.schema-site')
+@endpush
+
+@push('json-ld')
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -16,7 +20,7 @@
 @section('content')
 
 @php
-    $waHref = 'https://wa.me/6287733930143?text=' . rawurlencode('Halo admin Azolatekno, saya mau konsultasi kebutuhan digital bisnis saya.');
+    $waHref = 'https://wa.me/6285129370703?text=' . rawurlencode('Halo admin Azolatekno, saya mau konsultasi kebutuhan digital bisnis saya.');
 
     $whyUs = [
         [

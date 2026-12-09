@@ -19,6 +19,7 @@
         "intervention/image": "^3.9",
         "jenssegers/agent": "^2.6",
         "laravel/framework": "^11.31",
+        "laravel/socialite": "^5.31",
         "laravel/tinker": "^2.9",
         "spatie/laravel-responsecache": "^7.7",
         "symfony/css-selector": "^7.3",

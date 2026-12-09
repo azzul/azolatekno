@@ -21,6 +21,7 @@ use Filament\Tables\Columns\TextColumn;
 
 class WarnaResource extends Resource
 {
+    protected static bool $shouldRegisterNavigation = false;
     protected static ?string $model = Warna::class;
 
     protected static ?string $navigationIcon = 'heroicon-s-swatch';

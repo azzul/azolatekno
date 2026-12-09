@@ -17,6 +17,7 @@ use Filament\Tables\Columns\TextColumn;
 
 class KategoriWarnaResource extends Resource
 {
+    protected static bool $shouldRegisterNavigation = false;
     protected static ?string $model = KategoriWarna::class;
 
     protected static ?string $navigationIcon = 'heroicon-s-paint-brush';

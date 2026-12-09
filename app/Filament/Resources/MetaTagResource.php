@@ -17,10 +17,11 @@ class MetaTagResource extends Resource
 {
     protected static ?string $model = MetaTag::class;
 
-    protected static ?string $navigationIcon = 'heroicon-s-rectangle-stack';
-    protected static ?string $navigationLabel = 'Meta Tags';
-    protected static ?string $pluralLabel = 'Meta Tags';
-    protected static ?string $navigationGroup = 'SEO Management';
+    protected static ?string $navigationIcon = 'heroicon-o-globe-alt';
+    protected static ?string $navigationLabel = 'Meta Tags SEO';
+    protected static ?string $pluralLabel = 'Meta Tags SEO';
+    protected static ?string $navigationGroup = 'SEO & Pengaturan';
+    protected static ?int $navigationSort = 1;
 
     public static function form(Form $form): Form
     {

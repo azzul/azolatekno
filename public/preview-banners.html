@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview & Download Banner Infografis PHP2Shell - Azolatekno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #05080E;
+      color: #F8FAFC;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 36px;
+      background: rgba(10, 15, 26, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      height: 38px;
+    }
+
+    .badge-alert {
+      background: rgba(239, 68, 68, 0.15);
+      color: #F87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #EF4444;
+      box-shadow: 0 0 10px #EF4444;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: #94A3B8;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .tab-btn:hover {
+      color: #FFFFFF;
+    }
+
+    .tab-btn.active {
+      background: #14D645;
+      color: #06090E;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(20, 214, 69, 0.35);
+    }
+
+    /* Container */
+    .main-content {
+      flex: 1;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 40px 24px;
+      width: 100%;
+    }
+
+    .header-intro {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .header-intro h1 {
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+
+    .header-intro h1 span {
+      background: linear-gradient(135deg, #14D645 0%, #00FF9D 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-intro p {
+      font-size: 16px;
+      color: #94A3B8;
+      max-width: 650px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    /* Preview Panels */
+    .preview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .preview-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .preview-card {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .card-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .card-meta h3 {
+      font-size: 19px;
+      font-weight: 800;
+      color: #F8FAFC;
+    }
+
+    .card-meta span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: #14D645;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #14D645;
+      color: #06090E;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 16px rgba(20, 214, 69, 0.3);
+    }
+
+    .btn-download:hover {
+      background: #00FF87;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(20, 214, 69, 0.45);
+    }
+
+    /* Mockup Display */
+    .mockup-frame {
+      width: 100%;
+      background: #070B11;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      position: relative;
+    }
+
+    .mockup-frame img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .status-wa-mockup img {
+      max-height: 600px;
+      width: auto;
+    }
+
+    .feed-post-mockup img {
+      max-height: 520px;
+      width: auto;
+    }
+
+    /* Caption Copy Box */
+    .caption-box {
+      margin-top: 48px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(20, 214, 69, 0.25);
+      border-radius: 20px;
+      padding: 28px 32px;
+    }
+
+    .caption-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .caption-title {
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #14D645;
+    }
+
+    .btn-copy {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #FFFFFF;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-copy:hover {
+      background: rgba(20, 214, 69, 0.2);
+      border-color: #14D645;
+      color: #14D645;
+    }
+
+    .caption-text {
+      background: #06090E;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 20px;
+      color: #CBD5E1;
+      font-size: 14.5px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      font-family: inherit;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 24px;
+      text-align: center;
+      font-size: 14px;
+      color: #64748B;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="brand">
+      <img src="img/azolatekno-logo-darkmode.png" class="brand-logo" alt="Azolatekno Logo">
+      <div class="badge-alert">
+        <span class="pulse"></span>
+        SECURITY ADVISORY • PHP2Shell
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showAll()">Semua Banner</button>
+      <button class="tab-btn" onclick="showOnly('wa')">Status WA (9:16)</button>
+      <button class="tab-btn" onclick="showOnly('feed')">Feed Post (1:1)</button>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="main-content">
+    <div class="header-intro">
+      <h1>Banner Edukasi & Alert Celah <span>PHP2Shell</span></h1>
+      <p>Infografis resmi beresolusi tinggi dengan identitas brand Azolatekno. Siap diunduh dan dipublikasikan untuk WhatsApp Status maupun feed media sosial.</p>
+    </div>
+
+    <!-- Banner Grid -->
+    <div class="preview-grid">
+      
+      <!-- WA Status -->
+      <div class="preview-card" id="card-wa">
+        <div class="card-top">
+          <div class="card-meta">
+            <h3>WhatsApp Status / Story</h3>
+            <span>1080 x 1920 PX • 9:16 VERTICAL</span>
+          </div>
+          <a href="img/banner-php2shell-wa-status.png" download="azolatekno-php2shell-wa-status.png" class="btn-download">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download PNG
+          </a>
+        </div>
+        <div class="mockup-frame status-wa-mockup">
+          <img src="img/banner-php2shell-wa-status.png" alt="PHP2Shell WhatsApp Status Banner">
+        </div>
+      </div>
+
+      <!-- Feed Post -->
+      <div class="preview-card" id="card-feed">
+        <div class="card-top">
+          <div class="card-meta">
+            <h3>Feed Post / Square</h3>
+            <span>1080 x 1080 PX • 1:1 SQUARE</span>
+          </div>
+          <a href="img/banner-php2shell-feed-post.png" download="azolatekno-php2shell-feed-post.png" class="btn-download">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download PNG
+          </a>
+        </div>
+        <div class="mockup-frame feed-post-mockup">
+          <img src="img/banner-php2shell-feed-post.png" alt="PHP2Shell Feed Post Banner">
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Caption Template -->
+    <div class="caption-box">
+      <div class="caption-header">
+        <div class="caption-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Teks Caption Siap Pakai (WhatsApp Status / Instagram / LinkedIn)
+        </div>
+        <button class="btn-copy" onclick="copyCaption()">
+          <span id="copy-icon">📋</span>
+          <span id="copy-label">Salin Teks</span>
+        </button>
+      </div>
+      <div class="caption-text" id="caption-content">🚨 PERINGATAN KEAMANAN KRITIS: Celah "PHP2Shell" (CVSS 9.2) Mengancam Jutaan Server PHP di Seluruh Dunia! ⚠️
+
+Bagi teman-teman pemilik website, developer, dan pengelola server yang menjalankan aplikasi berbasis PHP (WordPress, Laravel, CodeIgniter, Drupal, dll):
+
+Telah ditemukan celah kritis Remote Code Execution (RCE) tanpa otentikasi (CVE-2026-109618 & CVE-2026-109619) yang berdampak pada PHP versi 5.4 s/d 8.5. Celah ini memungkinkan penyerang mengeksekusi shell command langsung di server dan membocorkan data sensitif seperti kredensial database dan file .env.
+
+🛠️ LANGKAH MITIGASI MENDESAK:
+1. Update PHP runtime Anda ke rilis patch darurat terbaru:
+   • PHP 8.5 ➔ 8.5.12+
+   • PHP 8.4 ➔ 8.4.27+
+   • PHP 8.3 ➔ 8.3.36+
+   • PHP 8.2 ➔ 8.2.35+
+2. Workaround darurat jika belum bisa update segera:
+   Matikan upload progress pada php.ini:
+   session.upload_progress.enabled = Off
+3. Restart layanan php-fpm/web server dan aktifkan proteksi WAF.
+
+Amankan server dan infrastruktur digital Anda sebelum menjadi target eksploitasi massal!
+
+🛡️ Didukung oleh: Azolatekno
+Human. Code. Intelligence.
+🌐 azolatekno.com
+
+#CyberSecurity #PHP2Shell #InfoSecurity #PHP #WebSecurity #Azolatekno #TechUpdate</div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2026 Azolatekno • Human. Code. Intelligence. • Seluruh Hak Cipta Dilindungi
+  </footer>
+
+  <script>
+    function showAll() {
+      document.getElementById('card-wa').style.display = 'flex';
+      document.getElementById('card-feed').style.display = 'flex';
+      updateActiveBtn(0);
+    }
+    function showOnly(type) {
+      if (type === 'wa') {
+        document.getElementById('card-wa').style.display = 'flex';
+        document.getElementById('card-feed').style.display = 'none';
+        updateActiveBtn(1);
+      } else {
+        document.getElementById('card-wa').style.display = 'none';
+        document.getElementById('card-feed').style.display = 'flex';
+        updateActiveBtn(2);
+      }
+    }
+    function updateActiveBtn(index) {
+      const btns = document.querySelectorAll('.tab-btn');
+      btns.forEach((btn, i) => {
+        if (i === index) btn.classList.add('active');
+        else btn.classList.remove('active');
+      });
+    }
+    function copyCaption() {
+      const text = document.getElementById('caption-content').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const label = document.getElementById('copy-label');
+        const icon = document.getElementById('copy-icon');
+        label.innerText = 'Tersalin!';
+        icon.innerText = '✅';
+        setTimeout(() => {
+          label.innerText = 'Salin Teks';
+          icon.innerText = '📋';
+        }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

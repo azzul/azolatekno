@@ -129,18 +129,22 @@
     <!-- KOP SURAT: LOGO KIRI | ALAMAT + TELEPON KANAN (SEJAJAR) -->
     <!-- ============================================================ -->
     @php
-        // Logo – absolute path
-        $logoPath = '/home/azolatek/public_html/img/azolatekno-square.webp';
+        // Logo – gunakan format PNG (azolatekno-square.png / azolatekno-logo-original.png)
+        // Hindari format WebP di PDF karena server cPanel tidak memiliki imagecreatefromwebp()
+        $logoCandidates = [
+            public_path('img/azolatekno-square.png'),
+            public_path('img/azolatekno-logo-original.png'),
+            '/home/azolatek/public_html/img/azolatekno-square.png',
+            '/home/azolatek/public_html/img/azolatekno-logo-original.png',
+        ];
         $logoBase64 = null;
-        if (file_exists($logoPath)) {
-            $logoData = file_get_contents($logoPath);
-            $logoBase64 = 'data:image/webp;base64,' . base64_encode($logoData);
-        } else {
-            // fallback
-            $logoPath2 = '/home/azolatek/public_html/img/azolatekno-square.webp';
-            if (file_exists($logoPath2)) {
-                $logoData = file_get_contents($logoPath2);
-                $logoBase64 = 'data:image/webp;base64,' . base64_encode($logoData);
+        foreach ($logoCandidates as $cand) {
+            if (file_exists($cand)) {
+                $logoData = @file_get_contents($cand);
+                if ($logoData) {
+                    $logoBase64 = 'data:image/png;base64,' . base64_encode($logoData);
+                    break;
+                }
             }
         }
     @endphp
@@ -153,7 +157,7 @@
         <tr>
             <!-- KIRI: Logo 30% -->
             <td width="30%" valign="middle" style="max-width: 250px;">
-                @if($logoBase64)
+                @if($logoBase64 && extension_loaded('gd'))
                     <img src="{{ $logoBase64 }}" class="logo" style="max-width: 150px;" alt="AzolaTekno">
                 @else
                     <span style="font-size:22px; font-weight:bold; color:#1a73e8;">AzolaTekno</span>
@@ -164,7 +168,7 @@
                 <div style="font-size:24px; font-weight:bold; color:#1a73e8; margin-bottom:4px;">AzolaTekno</div>
                 <div style="font-size:14px; color:#444; line-height:1.6;">
                     Dalon RT 03 RW 04 Sroyo, Jaten Kab. Karanganyar, Jawa Tengah<br>
-                    <span style="font-weight:bold; color:#1a73e8; font-size:12px;">☎ 087733930143</span>
+                    <span style="font-weight:bold; color:#1a73e8; font-size:12px;">☎ 085129370703</span>
                 </div>
             </td>
         </tr>
@@ -197,21 +201,51 @@
             <tbody>
                 @foreach($prices as $index => $price)
                     @php
-                        // Gambar produk – base64 dari absolute path
+                        // Gambar produk – base64 dari path aman
                         $imgBase64 = null;
                         if ($price->produk && $price->produk->image_produk) {
-                            $imgPath = '/home/azolatek/public_html/img/product/' . $price->produk->image_produk;
-                            if (file_exists($imgPath)) {
-                                $imgData = file_get_contents($imgPath);
-                                $mime = mime_content_type($imgPath) ?: 'image/jpeg';
-                                $imgBase64 = 'data:' . $mime . ';base64,' . base64_encode($imgData);
+                            $candidates = [
+                                public_path('img/product/' . $price->produk->image_produk),
+                                '/home/azolatek/public_html/img/product/' . $price->produk->image_produk,
+                            ];
+                            foreach ($candidates as $cand) {
+                                if (file_exists($cand)) {
+                                    $imgData = @file_get_contents($cand);
+                                    if ($imgData) {
+                                        $mime = function_exists('mime_content_type') ? (@mime_content_type($cand) ?: 'image/jpeg') : 'image/jpeg';
+                                        
+                                        // Cegah crash Dompdf jika WebP tapi server tidak ada imagecreatefromwebp()
+                                        if (str_contains(strtolower($mime), 'webp') || str_ends_with(strtolower($cand), '.webp')) {
+                                            if (function_exists('imagecreatefromwebp')) {
+                                                $imgBase64 = 'data:image/webp;base64,' . base64_encode($imgData);
+                                            } elseif (class_exists('\Imagick')) {
+                                                try {
+                                                    $im = new \Imagick();
+                                                    $im->readImageBlob($imgData);
+                                                    $im->setImageFormat('png');
+                                                    $imgData = $im->getImageBlob();
+                                                    $imgBase64 = 'data:image/png;base64,' . base64_encode($imgData);
+                                                    $im->clear();
+                                                    $im->destroy();
+                                                } catch (\Throwable $e) {
+                                                    $imgBase64 = null;
+                                                }
+                                            } else {
+                                                $imgBase64 = null; // Lewati gambar WebP agar PDF tetap sukses ter-generate tanpa error 500
+                                            }
+                                        } else {
+                                            $imgBase64 = 'data:' . $mime . ';base64,' . base64_encode($imgData);
+                                        }
+                                        break;
+                                    }
+                                }
                             }
                         }
                     @endphp
                     <tr>
                         <td>{{ $index + 1 }}</td>
                         <td>
-                            @if($imgBase64)
+                            @if($imgBase64 && extension_loaded('gd'))
                                 <img src="{{ $imgBase64 }}" class="product-img" alt="{{ $price->produk->nama_produk ?? '' }}">
                             @else
                                 <span style="color:#bbb;">-</span>

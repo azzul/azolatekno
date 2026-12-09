@@ -25,11 +25,15 @@ class ProdukResource extends Resource
 {
     protected static ?string $model = Produk::class;
 
-    protected static ?string $navigationIcon = 'heroicon-s-shopping-bag';
+    protected static ?string $navigationIcon = 'heroicon-o-cube';
 
-    protected static ?string $navigationLabel = 'Produk';
+    protected static ?string $navigationGroup = 'Layanan & Konten';
 
-    protected static ?string $pluralModelLabel = 'Produk';
+    protected static ?string $navigationLabel = 'Layanan Utama';
+
+    protected static ?string $pluralModelLabel = 'Layanan Utama';
+
+    protected static ?int $navigationSort = 1;
 
     protected static ?string $slug = 'produk';
 

@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class GaleriProdukResource extends Resource
 {
+    protected static bool $shouldRegisterNavigation = false;
     protected static ?string $model = GaleriProduk::class;
 
     protected static ?string $navigationIcon = 'heroicon-s-photo';

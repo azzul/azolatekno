@@ -1,2 +1,13 @@
+User-agent: AhrefsBot
+Crawl-delay: 2
+Disallow: /pricelist-pdf
+
+User-agent: AhrefsSiteAudit
+Crawl-delay: 2
+Disallow: /pricelist-pdf
+
 User-agent: *
-Disallow:
+Disallow: /pricelist-pdf
+
+Sitemap: https://azolatekno.com/sitemap.xml
+Sitemap: https://azolatekno.com/artikel/sitemap_index.xml

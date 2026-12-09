@@ -68,12 +68,8 @@
     <tr>
       {{-- LOGO di kiri --}}
       <td width="15%" align="center" valign="middle" style="border:0;">
-        @if(!empty($data['logo_path']))
-          @if(app()->runningInConsole())
-            <img src="file://{{ $data['logo_path'] }}" height="70">
-          @else
-            <img src="{{ $data['logo_url'] }}" height="70">
-          @endif
+        @if(!empty($data['logo_base64']) && extension_loaded('gd'))
+          <img src="{{ $data['logo_base64'] }}" height="70">
         @endif
       </td>
 

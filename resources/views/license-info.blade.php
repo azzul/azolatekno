@@ -25,7 +25,7 @@
 
             <div>
                 <h3 class="text-base font-semibold text-ink-900">Informasi Lisensi Lainnya</h3>
-                <p class="mt-2">Jika Anda tertarik untuk menggunakan gambar atau konten lain di situs ini untuk keperluan komersial atau lainnya, silakan hubungi kami melalui <a href="mailto:info@azolatekno.id" class="font-medium text-brand-700 underline">info@azolatekno.id</a> untuk informasi lebih lanjut mengenai lisensi dan izin penggunaan.</p>
+                <p class="mt-2">Jika Anda tertarik untuk menggunakan gambar atau konten lain di situs ini untuk keperluan komersial atau lainnya, silakan hubungi kami melalui <a href="mailto:info@azolatekno.com" class="font-medium text-brand-700 underline">info@azolatekno.com</a> untuk informasi lebih lanjut mengenai lisensi dan izin penggunaan.</p>
             </div>
         </div>
     </div>

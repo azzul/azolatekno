@@ -54,7 +54,7 @@
         @foreach ($products as $i => $product)
             @php $hargaMin = optional($product->harga)->min('harga'); @endphp
             <a href="{{ url('/layanan/' . $product->slug_produk) }}" class="reveal card group flex flex-col overflow-hidden" style="transition-delay: {{ ($i % 3) * 100 }}ms">
-                <div class="aspect-[16/10] w-full overflow-hidden bg-ink-100">
+                <div class="aspect-[40/21] w-full overflow-hidden bg-ink-100">
                     <x-product-image :product="$product" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 </div>
                 <div class="flex flex-1 flex-col p-6">

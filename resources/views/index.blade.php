@@ -1,14 +1,18 @@
 @extends('layouts.app')
 
+@push('json-ld')
+@include('partials.schema-site')
+@endpush
+
 @section('content')
 
 @php
-    $waHref = 'https://wa.me/6287733930143?text=' . rawurlencode('Halo admin Azolatekno, saya mau konsultasi kebutuhan digital bisnis saya.');
+    $waHref = 'https://wa.me/6285129370703?text=' . rawurlencode('Halo admin Azolatekno, saya mau konsultasi kebutuhan digital bisnis saya.');
 
     $valueProps = [
         [
             'title' => 'Bukan Sekadar Bikin Website',
-            'desc' => 'Kami mulai dari riset masalah bisnis Anda dulu, baru menentukan solusi tekniknya — website, SEO, AIO, atau kombinasi ketiganya.',
+            'desc' => 'Kami mulai dari riset masalah bisnis Anda dulu, baru menentukan solusi tekniknya, website, SEO, AIO, atau kombinasi ketiganya.',
         ],
         [
             'title' => 'Satu Tim, Semua Kebutuhan',
@@ -16,7 +20,7 @@
         ],
         [
             'title' => 'Terukur, Bukan Janji Kosong',
-            'desc' => 'Setiap project punya target terukur: ranking, traffic, atau konversi — dilaporkan berkala, bukan sekadar serah terima website.',
+            'desc' => 'Setiap project punya target terukur: ranking, traffic, atau konversi, dilaporkan berkala, bukan sekadar serah terima website.',
         ],
     ];
 
@@ -41,54 +45,11 @@
     ];
 @endphp
 
-{{-- Hero --}}
-<section class="relative overflow-hidden bg-ink-950 pb-24 pt-36 sm:pb-28 sm:pt-44">
-    <div class="pointer-events-none absolute inset-0 bg-brand-gradient opacity-[0.85]"></div>
-    <div class="pointer-events-none absolute inset-0 opacity-[0.07]" style="background-image:radial-gradient(circle,#fff 1px,transparent 1px);background-size:26px 26px;"></div>
-    <div class="pointer-events-none absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-white/10 blur-3xl"></div>
-    <div class="pointer-events-none absolute -right-16 top-10 h-80 w-80 rounded-full bg-ink-950/40 blur-3xl"></div>
+{{-- Hero: scroll-story (lihat partials/hero-story) --}}
+@include('partials.hero-story', ['waHref' => $waHref])
 
-    <div class="container-app relative">
-        <div class="mx-auto max-w-3xl text-center">
-            <span class="eyebrow bg-white/10 text-white ring-1 ring-white/25">Agency Digital Sejak 2018</span>
-
-            <h1 class="mt-6 text-4xl font-semibold leading-tight text-white sm:text-5xl lg:text-6xl">
-                Kami Mengatasi Solusi,<br class="hidden sm:block"> Bukan Hanya Membuat Aplikasi dan Website
-            </h1>
-
-            <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
-                Azolatekno membantu bisnis Anda tumbuh lewat pendekatan solusi menyeluruh: website, SEO, optimasi AI/answer engine, social media, branding, dan e-commerce &mdash; bukan sekadar vendor pembuatan website.
-            </p>
-
-            <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <a href="{{ $waHref }}" target="_blank" rel="noopener" class="btn-primary w-full sm:w-auto">
-                    Konsultasi Gratis Sekarang
-                </a>
-                <a href="{{ url('/layanan') }}" class="btn-ghost-light w-full sm:w-auto">
-                    Lihat Semua Layanan
-                </a>
-            </div>
-
-            <div class="mt-8 flex items-center justify-center gap-2 text-sm text-white/80">
-                <span class="flex text-amber-400">
-                    @for ($i = 0; $i < 5; $i++)
-                        <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.4 5.9.7-4.3 4.1 1.1 5.9L10 14.8l-5.3 2.8 1.1-5.9L1.5 7.6l5.9-.7L10 1.5z"/></svg>
-                    @endfor
-                </span>
-                <span>Rating 5.0 di Google Maps</span>
-            </div>
-        </div>
-
-        <div class="mx-auto mt-16 grid max-w-3xl grid-cols-2 gap-6 sm:grid-cols-4">
-            @foreach ([['7+', 'Tahun Pengalaman'], ['50+', 'Project Selesai'], ['5.0', 'Rating Google'], ['100%', 'Konsultasi Gratis']] as [$num, $label])
-                <div class="text-center">
-                    <p class="font-display text-2xl font-semibold text-white sm:text-3xl">{{ $num }}</p>
-                    <p class="mt-1 text-xs text-white/60 sm:text-sm">{{ $label }}</p>
-                </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+{{-- Insight unggulan --}}
+@include('partials.home-insights')
 
 {{-- Value proposition --}}
 <section class="container-app py-20 sm:py-28">
@@ -96,7 +57,7 @@
         <span class="eyebrow">Kenapa Azolatekno</span>
         <h2 class="mt-4 text-3xl sm:text-4xl">Partner Solusi, Bukan Sekadar Vendor Teknis</h2>
         <p class="mt-4 text-ink-500">
-            Tagline kami &mdash; <em>"Kami mengatasi Solusi bukan hanya membuat aplikasi dan website"</em> &mdash; berarti kami menempatkan diri sebagai partner pertumbuhan bisnis Anda, bukan sekadar pihak yang menyelesaikan pesanan teknis.
+            Tagline kami, <em>"Kami mengatasi Solusi bukan hanya membuat aplikasi dan website"</em>, berarti kami menempatkan diri sebagai partner pertumbuhan bisnis Anda, bukan sekadar pihak yang menyelesaikan pesanan teknis.
         </p>
     </div>
 
@@ -118,8 +79,8 @@
     <div class="container-app">
         <div class="reveal mx-auto max-w-2xl text-center">
             <span class="eyebrow">Layanan Kami</span>
-            <h2 class="mt-4 text-3xl sm:text-4xl">Solusi Digital yang Bisa Anda Pilih</h2>
-            <p class="mt-4 text-ink-500">Mulai dari pembuatan website sampai optimasi untuk mesin pencari AI &mdash; semua bisa disesuaikan dengan kebutuhan dan skala bisnis Anda.</p>
+            <h2 class="mt-4 text-3xl sm:text-4xl">Jasa Website, SEO, dan AI yang Bisa Anda Pilih</h2>
+            <p class="mt-4 text-ink-500">Mulai dari pembuatan website sampai optimasi untuk mesin pencari AI, semua bisa disesuaikan dengan kebutuhan dan skala bisnis Anda.</p>
         </div>
 
         <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -128,7 +89,7 @@
                     $hargaMin = optional($product->harga)->min('harga');
                 @endphp
                 <a href="{{ url('/layanan/' . $product->slug_produk) }}" class="reveal card group flex flex-col overflow-hidden" style="transition-delay: {{ ($i % 3) * 100 }}ms">
-                    <div class="aspect-[16/10] w-full overflow-hidden bg-ink-100">
+                    <div class="aspect-[40/21] w-full overflow-hidden bg-ink-100">
                         <x-product-image :product="$product" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                     </div>
                     <div class="flex flex-1 flex-col p-6">
@@ -150,8 +111,13 @@
                 </a>
             @endforeach
         </div>
+
+        @include('partials.home-service-links')
     </div>
 </section>
+
+{{-- Area layanan (basis Solo Raya, melayani seluruh Indonesia) --}}
+@include('partials.home-areas')
 
 {{-- Klien Kami --}}
 <section class="container-app py-20 sm:py-28">
@@ -197,6 +163,9 @@
     </div>
 </div>
 
+{{-- Tools gratis --}}
+@include('partials.home-tools')
+
 {{-- Testimonials --}}
 <section class="bg-ink-950 py-20 sm:py-28">
     <div class="container-app">
@@ -224,17 +193,11 @@
     </div>
 </section>
 
-{{-- Blog teaser --}}
-<section class="container-app py-20 sm:py-24">
-    <div class="reveal card flex flex-col items-center gap-6 p-10 text-center sm:flex-row sm:justify-between sm:text-left">
-        <div>
-            <span class="eyebrow">Insight &amp; Blog</span>
-            <h3 class="mt-3 text-2xl">Tips Website, SEO, dan AI dari Tim Kami</h3>
-            <p class="mt-2 text-sm text-ink-500">Artikel praktis seputar pengembangan web, strategi SEO, dan digital marketing.</p>
-        </div>
-        <a href="{{ url('/artikel/') }}" class="btn-primary shrink-0">Baca Artikel</a>
-    </div>
-</section>
+{{-- Artikel terbaru --}}
+@include('partials.home-articles')
+
+{{-- FAQ --}}
+@include('partials.home-faq')
 
 {{-- Final CTA --}}
 <section class="container-app pb-24">
@@ -242,7 +205,7 @@
         <div class="pointer-events-none absolute inset-0 opacity-[0.08]" style="background-image:radial-gradient(circle,#fff 1px,transparent 1px);background-size:22px 22px;"></div>
         <div class="relative mx-auto max-w-xl">
             <h2 class="text-3xl text-white sm:text-4xl">Siap Bertumbuh Bersama Azolatekno?</h2>
-            <p class="mt-4 text-white/85">Konsultasikan kebutuhan website, SEO, atau AI bisnis Anda sekarang &mdash; gratis, tanpa komitmen.</p>
+            <p class="mt-4 text-white/85">Konsultasikan kebutuhan website, SEO, atau AI bisnis Anda sekarang, gratis, tanpa komitmen.</p>
             <a href="{{ $waHref }}" target="_blank" rel="noopener" class="btn-ghost-light mt-8 bg-white text-brand-700 ring-0 hover:bg-white/90">
                 Mulai Konsultasi Gratis
             </a>

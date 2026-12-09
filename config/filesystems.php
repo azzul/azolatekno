@@ -39,7 +39,7 @@ return [
 
     'public' => [
         'driver' => 'local',
-        'root' => base_path('../public_html'), // ubah ke public_html
+        'root' => is_dir(base_path('../public_html')) ? base_path('../public_html') : public_path(),
         'url' => env('APP_URL'),
         'visibility' => 'public',
         'throw' => false,
@@ -47,14 +47,14 @@ return [
 
     'public_main' => [
         'driver' => 'local',
-        'root' => base_path('../public_html'), // bukan public_path()
+        'root' => is_dir(base_path('../public_html')) ? base_path('../public_html') : public_path(),
         'url' => env('APP_URL'),
         'visibility' => 'public',
     ],
 
     'public_img' => [
         'driver' => 'local',
-        'root' => base_path('../public_html/img'),
+        'root' => is_dir(base_path('../public_html/img')) ? base_path('../public_html/img') : public_path('img'),
         'url' => env('APP_URL').'/img',
         'visibility' => 'public',
     ],

@@ -14,6 +14,7 @@ use Filament\Tables\Columns\TextColumn;
 
 class BrandResource extends Resource
 {
+    protected static bool $shouldRegisterNavigation = false;
     protected static ?string $model = Brand::class;
     protected static ?string $navigationIcon = 'heroicon-s-archive-box';
     protected static ?string $navigationLabel = 'Brands';

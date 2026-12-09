@@ -1,0 +1,87 @@
+# BEGIN LSCACHE
+## LITESPEED WP CACHE PLUGIN - Do not edit the contents of this block! ##
+<IfModule mod_rewrite.c>
+RewriteEngine on
+RewriteRule litespeed/debug/.*\.log$ - [F,L]
+RewriteRule (^|/)\.litespeed_conf\. - [F,L]
+</IfModule>
+<IfModule LiteSpeed>
+CacheLookup on
+RewriteRule .* - [E=Cache-Control:no-autoflush]
+
+### marker ASYNC start ###
+RewriteCond %{REQUEST_URI} /wp-admin/admin-ajax\.php
+RewriteCond %{QUERY_STRING} action=async_litespeed
+RewriteRule .* - [E=noabort:1]
+### marker ASYNC end ###
+
+### marker REST AUTH start ###
+RewriteCond %{HTTP:Authorization} !^$
+RewriteCond %{REQUEST_URI} /wp\-json(?:/|$) [OR]
+RewriteCond %{QUERY_STRING} (^|&)rest_route=
+RewriteRule .* - [E=Cache-Control:no-cache]
+### marker REST AUTH end ###
+
+### marker POSTPASS start ###
+RewriteCond %{HTTP_COOKIE} (^|;\s*)wp-postpass_bfbd6fffbac60db26ffe8eb086a0b01f=
+RewriteRule .* - [E=Cache-Control:no-cache]
+### marker POSTPASS end ###
+
+### marker DROPQS start ###
+CacheKeyModify -qs:fbclid
+CacheKeyModify -qs:gclid
+CacheKeyModify -qs:utm*
+CacheKeyModify -qs:_ga
+### marker DROPQS end ###
+
+</IfModule>
+## LITESPEED WP CACHE PLUGIN - Do not edit the contents of this block! ##
+# END LSCACHE
+# BEGIN NON_LSCACHE
+## LITESPEED WP CACHE PLUGIN - Do not edit the contents of this block! ##
+## LITESPEED WP CACHE PLUGIN - Do not edit the contents of this block! ##
+# END NON_LSCACHE
+
+# BEGIN AZOLATEKNO_SEO_FIXES
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /artikel/
+
+# 1. Redirect 301 semua URL ?amp=1 atau ?amp ke URL canonical bersih tanpa parameter AMP
+RewriteCond %{QUERY_STRING} (^|&)amp(=1|=true)?(&|$) [NC]
+RewriteRule ^(.*)$ /artikel/$1? [R=301,L]
+
+# 2. Redirect 301 artikel yang sudah dihapus (Trash) ke halaman utama Laravel yang relevan
+RewriteRule ^jasa-pembuatan-website-solo-terbaik-seo/?$ https://azolatekno.com/jasa-pembuatan-web-solo [R=301,L]
+RewriteRule ^promo-invoice-generator-online-gratis-indo/?$ https://azolatekno.com/tools/invoice-generator-online-gratis-pdf [R=301,L]
+
+# 3. Redirect 301 tag kalimat panjang (salah input) yang terlanjur terindeks di GSC ke artikel utamanya
+RewriteRule ^tag/kombinasi-kode-promo-jagoan-hosting-[^/]+/?$ https://azolatekno.com/artikel/kode-promo-jagoan-hosting-terbaru-diskon-10/ [R=301,L]
+RewriteRule ^tag/kompetisinya-jauh-lebih-rendah-[^/]+/?$ https://azolatekno.com/artikel/kode-promo-jagoan-hosting-terbaru-diskon-10/ [R=301,L]
+
+# 4. Redirect 301 halaman menu navigasi langsung di level server (menghemat beban PHP)
+RewriteRule ^beranda/?$ https://azolatekno.com/ [R=301,L]
+RewriteRule ^model/?$ https://azolatekno.com/layanan [R=301,L]
+RewriteRule ^tentang-kami/?$ https://azolatekno.com/about-us [R=301,L]
+RewriteRule ^pricelist/?$ https://azolatekno.com/pricelist [R=301,L]
+RewriteRule ^testimonial/?$ https://azolatekno.com/testimonial [R=301,L]
+RewriteRule ^informasi/?$ https://azolatekno.com/informasi-penting [R=301,L]
+RewriteRule ^artikel/?$ https://azolatekno.com/artikel/ [R=301,L]
+</IfModule>
+# END AZOLATEKNO_SEO_FIXES
+
+# BEGIN WordPress
+# Arahan (baris) antara "BEGIN WordPress" dan "END WordPress"
+# dihasilkan secara dinamis, dan hanya dapat dimodifikasi melalui filter WordPress.
+# Setiap perubahan pada arahan di antara penanda berikut akan ditimpa.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteBase /artikel/
+RewriteRule ^index\.php$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /artikel/index.php [L]
+</IfModule>
+
+# END WordPress

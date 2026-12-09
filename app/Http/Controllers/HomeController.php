@@ -17,6 +17,8 @@ use App\Models\KontenKategori;
 use App\Models\Setting;
 use App\Models\Konten;
 use App\Models\CustomContent;
+use App\Models\Client;
+use App\Models\Testimonial;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Cache;
@@ -72,6 +74,7 @@ class HomeController extends Controller
         return view('index', compact('meta', 'footerCategory', 'products', 'customHead'));
     }
 
+
     public function model()
     {
         
@@ -98,7 +101,7 @@ class HomeController extends Controller
     public function modelDetail(Request $request, $slug_produk)
     {
           $product = Cache::remember("produk-detail_{$slug_produk}", 30 * 60, function () use ($slug_produk) {
-                return Produk::select('kode_produk', 'slug_produk', 'image_produk', 'nama_produk', 'spesifikasi', 'judul_meta', 'desc_meta', 'keyword', 'long_desc')
+                return Produk::select('kode_produk', 'slug_produk', 'image_produk', 'nama_produk', 'spesifikasi', 'judul_meta', 'desc_meta', 'keyword', 'long_desc', 'gallery', 'is_available')
                     ->with(['harga:id_harga,kode_produk,harga,diskon'])
                     ->where('slug_produk', $slug_produk)
                     ->firstOrFail();
@@ -130,7 +133,10 @@ class HomeController extends Controller
             return CustomContent::select('page_name', 'slug_content')->get();
             });
     // dd($latestProducts);
-        return view('model-detail', compact('meta',  'footerCategory', 'product', 'recomendations', 'customHead', 'isMobile'));
+        // Layanan yang tidak aktif tetap bisa dibuka (URL tidak 404) tetapi tidak diindeks Google.
+        $robots = ($product->is_available ?? 'Y') === 'Y' ? 'index,follow' : 'noindex,follow';
+
+        return view('model-detail', compact('meta',  'footerCategory', 'product', 'recomendations', 'customHead', 'isMobile', 'robots'));
     }
 
     public function pricelist()
@@ -154,6 +160,10 @@ class HomeController extends Controller
     
 public function pricelistPdf()
 {
+    @ini_set('memory_limit', '256M');
+    if (!file_exists(storage_path('fonts'))) {
+        @mkdir(storage_path('fonts'), 0775, true);
+    }
     $meta = MetaTag::where('page', 'pricelist')->first();
     $prices = Harga::with(['produk', 'jenisHarga'])->get();
     $pdf = Pdf::loadView('pricelist-pdf', compact('meta', 'prices'));
@@ -174,19 +184,19 @@ public function pricelistPdf()
 
     public function testimonial()
     {
-        
         $meta = MetaTag::where('page', 'testimonial')->first();
+        $testimonials = Testimonial::where('is_active', true)->orderBy('order', 'asc')->get();
         $products = Produk::where('is_available', 'Y')->with(['harga' => function ($query) {
             $query->where('kode_jharga', '12JAMSPR');
         }])->with('harga.jenisHarga')->get();
-     $footerCategory = Cache::remember('footerCategory', 30 * 60, function() {
+        $footerCategory = Cache::remember('footerCategory', 30 * 60, function() {
             return Produk::select('nama_produk', 'slug_produk')->where('is_available', 'Y')->get();
         });
-     $customHead = Cache::remember('customHead', 30 * 60, function() {
+        $customHead = Cache::remember('customHead', 30 * 60, function() {
             return CustomContent::select('page_name', 'slug_content')->get();
-            });
-    // dd($latestProducts);
-        return view('testimoni', compact('meta',  'footerCategory', 'products', 'customHead'));
+        });
+
+        return view('testimoni', compact('meta', 'testimonials', 'footerCategory', 'products', 'customHead'));
     }
 
     public function filterCategories(Request $request)
@@ -655,7 +665,10 @@ public function clients()
         'og_image' => 'img/default-og-image.jpg',
     ]);
 
-    $clients = config('clients.list');
+    $clients = Client::where('is_active', true)->orderBy('order', 'asc')->get();
+    if ($clients->isEmpty()) {
+        $clients = config('clients.list');
+    }
 
     $footerCategory = Cache::remember('footerCategory', 30 * 60, function () {
         return Produk::select('nama_produk', 'slug_produk')->where('is_available', 'Y')->get();
@@ -665,6 +678,76 @@ public function clients()
     });
 
     return view('klien-kami', compact('meta', 'clients', 'footerCategory', 'customHead'));
+}
+
+public function informasiPenting()
+{
+    $meta = MetaTag::where('page', 'informasi-penting')->first() ?? new MetaTag([
+        'title' => 'Informasi Penting - Panduan & Insight Jasa Digital Azolatekno',
+        'description' => 'Kumpulan panduan, tips, dan informasi seputar jasa pembuatan website, SEO, TikTok Shop, dan pemasaran digital dari Azolatekno.',
+        'keywords' => 'informasi digital marketing, panduan jasa website, panduan seo, azolatekno',
+        'og_title' => 'Informasi Penting - Azolatekno',
+        'og_description' => 'Panduan dan insight seputar jasa digital dari Azolatekno.',
+        'og_image' => 'img/default-og-image.jpg',
+    ]);
+
+    $pages = Cache::remember('informasiPentingList', 30 * 60, function () {
+        return CustomContent::select('judul', 'slug_content', 'short_desc', 'img_content', 'kategori_konten')
+            ->whereNotIn('slug_content', redirected_slugs())
+            ->orderBy('judul')
+            ->get();
+    });
+
+    $footerCategory = Cache::remember('footerCategory', 30 * 60, function () {
+        return Produk::select('nama_produk', 'slug_produk')->where('is_available', 'Y')->get();
+    });
+    $customHead = Cache::remember('customHead', 30 * 60, function () {
+        return CustomContent::select('page_name', 'slug_content')->get();
+    });
+
+    return view('informasi-penting', compact('meta', 'pages', 'footerCategory', 'customHead'));
+}
+
+public function gallery()
+{
+    $meta = MetaTag::where('page', 'galeri')->first() ?? new MetaTag([
+        'title' => 'Galeri - Dokumentasi Kerja Azolatekno',
+        'description' => 'Galeri dokumentasi hasil kerja Azolatekno: desain website, konten digital, dan project klien.',
+        'keywords' => 'galeri azolatekno, portofolio azolatekno, dokumentasi project website',
+        'og_title' => 'Galeri - Azolatekno',
+        'og_description' => 'Dokumentasi hasil kerja dan project Azolatekno.',
+        'og_image' => 'img/default-og-image.jpg',
+    ]);
+
+    $images = Cache::remember('galleryImages', 30 * 60, function () {
+        $extensions = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
+        $path = public_path('img/gallery');
+
+        if (!is_dir($path)) {
+            return collect();
+        }
+
+        return collect(scandir($path))
+            ->filter(fn ($file) => in_array(strtolower(pathinfo($file, PATHINFO_EXTENSION)), $extensions))
+            ->sortByDesc(fn ($file) => filemtime($path . '/' . $file))
+            ->values()
+            ->map(function ($file) {
+                $name = pathinfo($file, PATHINFO_FILENAME);
+                return [
+                    'file' => $file,
+                    'alt' => \Illuminate\Support\Str::of($name)->replace(['-', '_'], ' ')->title(),
+                ];
+            });
+    });
+
+    $footerCategory = Cache::remember('footerCategory', 30 * 60, function () {
+        return Produk::select('nama_produk', 'slug_produk')->where('is_available', 'Y')->get();
+    });
+    $customHead = Cache::remember('customHead', 30 * 60, function () {
+        return CustomContent::select('page_name', 'slug_content')->get();
+    });
+
+    return view('galeri', compact('meta', 'images', 'footerCategory', 'customHead'));
 }
 
 public function pricelist2()
@@ -790,7 +873,7 @@ public function stores()
     {
         // Ambil data konten berdasarkan slug
         $konten = Cache::remember("konten2_{$slug_content}", 30 * 60, function () use ($slug_content) {
-            return CustomContent::select('id_content', 'judul', 'img_small', 'img_content', 'short_desc', 'keyword', 'isi', 'slug_content', 'updated_at', 'page_name')
+            return CustomContent::select('id_content', 'judul', 'img_small', 'img_content', 'short_desc', 'keyword', 'keyword_utama', 'keyword_sampingan', 'tampilkan_daftar_isi', 'faq', 'gallery', 'isi', 'slug_content', 'updated_at', 'page_name')
                 ->where('slug_content', $slug_content)
                 ->first();
         });
@@ -803,7 +886,7 @@ public function stores()
             return new MetaTag([
                 'title' => $konten->judul,
                 'description' => $konten->short_desc,
-                'keywords' => $konten->keyword,
+                'keywords' => trim(implode(', ', array_filter([$konten->keyword_utama, $konten->keyword_sampingan]))) ?: $konten->keyword,
                 'og_title' => $konten->judul,
                 'og_image' => 'img/content/' . $konten->img_content,
                 'og_description' => $konten->short_desc,
@@ -847,7 +930,7 @@ public function stores()
             'title' => "Google Ranking Checker dan Cek Kompetitor Ranking Gratis",
             'description' => "Gunakan Google Ranking Checker untuk memantau posisi website Anda dan kompetitor di hasil pencarian Google. Masukkan keyword dan domain, lalu lihat ranking secara real-time.",
             'keywords' => "google ranking checker, cek ranking website, cek posisi google, seo tools indonesia, monitoring kompetitor",
-            'og_title' => "Google Ranking Checker â€“ Pantau Posisi Website di Google",
+            'og_title' => "Google Ranking Checker - Pantau Posisi Website di Google",
             'og_image' => asset('img/tools/google-ranking-checker.png'),
             'og_description' => "Tool gratis untuk cek posisi website dan kompetitor di hasil pencarian Google. Mudah digunakan, cepat, dan akurat.",
         ]);
@@ -885,8 +968,8 @@ public function stores()
                         'cx'     => $cx,
                         'q'      => $keyword,
                         'start'  => $start,
-                        'gl'     => 'id',   // ðŸ”¹ target Indonesia
-                        'hl'     => 'id',   // ðŸ”¹ bahasa Indonesia
+                        'gl'     => 'id',   // target Indonesia
+                        'hl'     => 'id',   // bahasa Indonesia
                     ]);
         
                     if ($response->failed()) {
@@ -915,7 +998,7 @@ public function stores()
             'title' => "Google Ranking Checker dan Cek Kompetitor Ranking Gratis",
             'description' => "Gunakan Google Ranking Checker untuk memantau posisi website Anda dan kompetitor di hasil pencarian Google. Masukkan keyword dan domain, lalu lihat ranking secara real-time.",
             'keywords' => "google ranking checker, cek ranking website, cek posisi google, seo tools indonesia, monitoring kompetitor",
-            'og_title' => "Google Ranking Checker â€“ Pantau Posisi Website di Google",
+            'og_title' => "Google Ranking Checker - Pantau Posisi Website di Google",
             'og_image' => asset('img/tools/google-ranking-checker.png'),
             'og_description' => "Tool gratis untuk cek posisi website dan kompetitor di hasil pencarian Google. Mudah digunakan, cepat, dan akurat.",
         ]);
@@ -994,7 +1077,7 @@ public function stores()
             'title' => "Google Ranking Checker dan Cek Kompetitor Ranking Gratis",
             'description' => "Gunakan Google Ranking Checker untuk memantau posisi website Anda dan kompetitor di hasil pencarian Google. Masukkan keyword dan domain, lalu lihat ranking secara real-time.",
             'keywords' => "google ranking checker, cek ranking website, cek posisi google, seo tools indonesia, monitoring kompetitor",
-            'og_title' => "Google Ranking Checker â€“ Pantau Posisi Website di Google",
+            'og_title' => "Google Ranking Checker - Pantau Posisi Website di Google",
             'og_image' => asset('img/tools/google-ranking-checker.png'),
             'og_description' => "Tool gratis untuk cek posisi website dan kompetitor di hasil pencarian Google. Mudah digunakan, cepat, dan akurat.",
         ]);
@@ -1040,7 +1123,14 @@ public function stores()
 {
     try {
         Log::info('📥 Invoice request masuk', $request->all());
-
+        if ($request->hasFile('logo')) {
+            Log::info('🖼️ Logo info', [
+                'original_name' => $request->file('logo')->getClientOriginalName(),
+                'client_mime'   => $request->file('logo')->getClientMimeType(),
+                'real_mime'     => $request->file('logo')->getMimeType(), // ini yg dicek Laravel
+                'extension'     => $request->file('logo')->getClientOriginalExtension(),
+            ]);
+        }
         $data = $request->validate([
             'from'               => 'required|string',
             'to'                 => 'required|string',
@@ -1055,7 +1145,7 @@ public function stores()
             'ppn'                => 'nullable|numeric|min:0',
             'no_ppn'             => 'nullable|boolean',
             'dp'                 => 'nullable|numeric|min:0',
-            'logo'               => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'logo' => 'nullable|file|mimetypes:image/jpeg,image/png,image/webp|max:2048',
             'rekening'           => 'required|string',
         ]);
 
@@ -1065,16 +1155,39 @@ public function stores()
                 '_',
                 $request->file('logo')->getClientOriginalName()
             );
-
+        
             Storage::disk('public_invoice')->putFileAs('', $request->file('logo'), $filename);
-
-            $data['logo_path'] = Storage::disk('public_invoice')->path($filename);
-            $data['logo_url'] = Storage::disk('public_invoice')->url($filename);
-            
+        
+            $fullPath = Storage::disk('public_invoice')->path($filename);
+            $mime     = $request->file('logo')->getMimeType();
+        
+            $data['logo_path']   = $fullPath; // tetap disimpan kalau perlu dipakai/ditampilkan di tempat lain
+            $data['logo_url']    = Storage::disk('public_invoice')->url($filename);
+            $logoContent = file_get_contents($fullPath);
+            if (str_contains(strtolower($mime), 'webp') && !function_exists('imagecreatefromwebp')) {
+                if (class_exists('\Imagick')) {
+                    try {
+                        $im = new \Imagick();
+                        $im->readImageBlob($logoContent);
+                        $im->setImageFormat('png');
+                        $logoContent = $im->getImageBlob();
+                        $mime = 'image/png';
+                        $im->clear();
+                        $im->destroy();
+                    } catch (\Throwable $e) {
+                        $logoContent = null;
+                    }
+                } else {
+                    $logoContent = null;
+                }
+            }
+            $data['logo_base64'] = $logoContent ? ('data:' . $mime . ';base64,' . base64_encode($logoContent)) : null;
+        
             Log::info("✅ Logo tersimpan: {$data['logo_path']}");
         } else {
-            $data['logo_path'] = null;
-            $data['logo_url'] = null;
+            $data['logo_path']   = null;
+            $data['logo_url']    = null;
+            $data['logo_base64'] = null;
         }
 
         $subtotal = collect($data['items'])->sum(fn($i) => $i['qty'] * $i['unit_price']);
@@ -1144,9 +1257,10 @@ public function stores()
             return CustomContent::select('page_name', 'slug_content')->get();
             });
         // $products = Produk::with(['harga'])->get();
-        return view('tools', compact('meta', 'footerCategory',  'customHead'));
+        $toolsRegistry = config('tools');
+        return view('tools', compact('meta', 'footerCategory',  'customHead', 'toolsRegistry'));
     }
-    
+
     public function indexHpp()
     {
         $meta = new MetaTag([

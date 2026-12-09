@@ -28,8 +28,8 @@
             </picture>
             <div class="footer-contact">
             <p>Dalon, RT 03 RW 04 Sroyo, Kec. Jaten, Kab. Karanganyar, Jawa tengah 57731<br>
-              <strong>Telepon :</strong> 087733930143<br>
-              <strong>Whatsapp :</strong> 087733930143<br>
+              <strong>Telepon :</strong> 085129370703<br>
+              <strong>Whatsapp :</strong> 085129370703<br>
             </p>
             
 
@@ -72,7 +72,7 @@
           <div class="col-lg-3 col-md-6 footer-links">
             <h4>Informasi</h4>
             <ul>
-              <li><i class="fa fa-angle-right"></i> <a href="https://wa.me/6287733930143?text=Halo%20Admin%20Azolatekno%20Saya%20mau%20tanya%20cara%20psan%20layanan%20digital%20yang%20ada%20di%20website.%20Saya%20dapat%20info%20dari%20https:/azolatekno.com" target="_blank" rel="nofollow noopener noreferrer">Cara Pesan</a></li>
+              <li><i class="fa fa-angle-right"></i> <a href="https://wa.me/6285129370703?text=Halo%20Admin%20Azolatekno%20Saya%20mau%20tanya%20cara%20psan%20layanan%20digital%20yang%20ada%20di%20website.%20Saya%20dapat%20info%20dari%20https:/azolatekno.com" target="_blank" rel="nofollow noopener noreferrer">Cara Pesan</a></li>
               <li><i class="fa fa-angle-right"></i> <a href="{{ url('/privacy-policy') }}">Kebijakan Privasi & cookie</a></li>
               <li><i class="fa fa-angle-right"></i> <a href="{{ url('/terms-conditions') }}">Syarat Dan Ketentuan</a></li>
                 <li><i class="fa fa-angle-right"></i> <a href="{{ url('/license-info') }}">Informasi Lisensi</a></li>

@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Log;
 
 class VariasiProdukResource extends Resource
 {
+    protected static bool $shouldRegisterNavigation = false;
     protected static ?string $model = VariasiProduk::class;
 
     protected static ?string $navigationIcon = 'heroicon-s-archive-box';

@@ -1,0 +1,638 @@
+[13-Jun-2026 02:44:44 UTC] Eror kegiatan penjadwalan ulang Cron untuk hook: action_scheduler_run_queue, Kode eror: invalid_schedule, Pesan eror: Jadwal event tidak ada., Data: {"schedule":"every_minute","args":["WP Cron"],"interval":60}
+[13-Jun-2026 02:44:44 UTC] Eror kegiatan penjadwalan ulang Cron untuk hook: litespeed_task_lqip, Kode eror: invalid_schedule, Pesan eror: Jadwal event tidak ada., Data: {"schedule":"litespeed_filter","args":[],"interval":900}
+[26-Jun-2026 18:43:17 UTC] Eror kegiatan penjadwalan ulang Cron untuk hook: litespeed_task_lqip, Kode eror: could_not_set, Pesan eror: Daftar kegiatan cron tidak dapat disimpan., Data: {"schedule":"litespeed_filter","args":[],"interval":900}
+[01-Jul-2026 12:38:21 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function PHPMailer\PHPMailer\mail() in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php:893
+Stack trace:
+#0 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(2139): PHPMailer\PHPMailer\PHPMailer->mailPassthru()
+#1 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1853): PHPMailer\PHPMailer\PHPMailer->mailSend()
+#2 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1668): PHPMailer\PHPMailer\PHPMailer->postSend()
+#3 /home/azolatek/public_html/artikel/wp-includes/pluggable.php(628): PHPMailer\PHPMailer\PHPMailer->send()
+#4 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1543): wp_mail()
+#5 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1218): WP_Automatic_Updater->send_plugin_theme_email()
+#6 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(773): WP_Automatic_Updater->after_plugin_theme_update()
+#7 /home/azolatek/public_html/artikel/wp-includes/update.php(890): WP_Automatic_Updater->run()
+#8 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(341): wp_maybe_auto_update()
+#9 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters()
+#10 /home/azolatek/public_html/artikel/wp-includes/plugin.php(522): WP_Hook->do_action()
+#11 /home/azolatek/public_html/artikel/wp-includes/update.php(337): do_action()
+#12 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(341): wp_version_check()
+#13 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters()
+#14 /home/azolatek/public_html/artikel/wp-includes/plugin.php(570): WP_Hook->do_action()
+#15 /home/azolatek/public_html/artikel/wp-cron.php(191): do_action_ref_array()
+#16 {main}
+  thrown in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php on line 893
+[10-Jul-2026 00:39:41 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function PHPMailer\PHPMailer\mail() in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php:893
+Stack trace:
+#0 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(2139): PHPMailer\PHPMailer\PHPMailer->mailPassthru()
+#1 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1853): PHPMailer\PHPMailer\PHPMailer->mailSend()
+#2 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1668): PHPMailer\PHPMailer\PHPMailer->postSend()
+#3 /home/azolatek/public_html/artikel/wp-includes/pluggable.php(628): PHPMailer\PHPMailer\PHPMailer->send()
+#4 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1149): wp_mail()
+#5 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(804): WP_Automatic_Updater->send_email()
+#6 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(771): WP_Automatic_Updater->after_core_update()
+#7 /home/azolatek/public_html/artikel/wp-includes/update.php(890): WP_Automatic_Updater->run()
+#8 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(341): wp_maybe_auto_update()
+#9 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters()
+#10 /home/azolatek/public_html/artikel/wp-includes/plugin.php(522): WP_Hook->do_action()
+#11 /home/azolatek/public_html/artikel/wp-includes/update.php(337): do_action()
+#12 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(341): wp_version_check()
+#13 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters()
+#14 /home/azolatek/public_html/artikel/wp-includes/plugin.php(570): WP_Hook->do_action()
+#15 /home/azolatek/public_html/artikel/wp-cron.php(191): do_action_ref_array()
+#16 {main}
+  thrown in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php on line 893
+[16-Jul-2026 12:19:07 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function PHPMailer\PHPMailer\mail() in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php:893
+Stack trace:
+#0 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(2139): PHPMailer\PHPMailer\PHPMailer->mailPassthru()
+#1 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1853): PHPMailer\PHPMailer\PHPMailer->mailSend()
+#2 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1668): PHPMailer\PHPMailer\PHPMailer->postSend()
+#3 /home/azolatek/public_html/artikel/wp-includes/pluggable.php(628): PHPMailer\PHPMailer\PHPMailer->send()
+#4 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1543): wp_mail()
+#5 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1218): WP_Automatic_Updater->send_plugin_theme_email()
+#6 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(773): WP_Automatic_Updater->after_plugin_theme_update()
+#7 /home/azolatek/public_html/artikel/wp-includes/update.php(890): WP_Automatic_Updater->run()
+#8 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(341): wp_maybe_auto_update()
+#9 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters()
+#10 /home/azolatek/public_html/artikel/wp-includes/plugin.php(522): WP_Hook->do_action()
+#11 /home/azolatek/public_html/artikel/wp-includes/update.php(337): do_action()
+#12 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(341): wp_version_check()
+#13 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters()
+#14 /home/azolatek/public_html/artikel/wp-includes/plugin.php(570): WP_Hook->do_action()
+#15 /home/azolatek/public_html/artikel/wp-cron.php(191): do_action_ref_array()
+#16 {main}
+  thrown in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php on line 893
+[17-Jul-2026 18:01:26 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function PHPMailer\PHPMailer\mail() in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php:893
+Stack trace:
+#0 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(2139): PHPMailer\PHPMailer\PHPMailer->mailPassthru()
+#1 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1853): PHPMailer\PHPMailer\PHPMailer->mailSend()
+#2 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1668): PHPMailer\PHPMailer\PHPMailer->postSend()
+#3 /home/azolatek/public_html/artikel/wp-includes/pluggable.php(628): PHPMailer\PHPMailer\PHPMailer->send()
+#4 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1543): wp_mail()
+#5 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1218): WP_Automatic_Updater->send_plugin_theme_email()
+#6 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(773): WP_Automatic_Updater->after_plugin_theme_update()
+#7 /home/azolatek/public_html/artikel/wp-includes/update.php(890): WP_Automatic_Updater->run()
+#8 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(341): wp_maybe_auto_update()
+#9 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters()
+#10 /home/azolatek/public_html/artikel/wp-includes/plugin.php(522): WP_Hook->do_action()
+#11 /home/azolatek/public_html/artikel/wp-includes/update.php(337): do_action()
+#12 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(341): wp_version_check()
+#13 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters()
+#14 /home/azolatek/public_html/artikel/wp-includes/plugin.php(570): WP_Hook->do_action()
+#15 /home/azolatek/public_html/artikel/wp-cron.php(191): do_action_ref_array()
+#16 {main}
+  thrown in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php on line 893
+[17-Jul-2026 19:01:31 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function PHPMailer\PHPMailer\mail() in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php:893
+Stack trace:
+#0 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(2139): PHPMailer\PHPMailer\PHPMailer->mailPassthru()
+#1 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1853): PHPMailer\PHPMailer\PHPMailer->mailSend()
+#2 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1668): PHPMailer\PHPMailer\PHPMailer->postSend()
+#3 /home/azolatek/public_html/artikel/wp-includes/pluggable.php(628): PHPMailer\PHPMailer\PHPMailer->send()
+#4 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1149): wp_mail()
+#5 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(804): WP_Automatic_Updater->send_email()
+#6 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(771): WP_Automatic_Updater->after_core_update()
+#7 /home/azolatek/public_html/artikel/wp-includes/update.php(890): WP_Automatic_Updater->run()
+#8 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(341): wp_maybe_auto_update()
+#9 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters()
+#10 /home/azolatek/public_html/artikel/wp-includes/plugin.php(522): WP_Hook->do_action()
+#11 /home/azolatek/public_html/artikel/wp-includes/update.php(337): do_action()
+#12 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(341): wp_version_check()
+#13 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters()
+#14 /home/azolatek/public_html/artikel/wp-includes/plugin.php(570): WP_Hook->do_action()
+#15 /home/azolatek/public_html/artikel/wp-cron.php(191): do_action_ref_array()
+#16 {main}
+  thrown in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php on line 893
+[24-Jul-2026 09:33:01 UTC] Eror kegiatan penjadwalan ulang Cron untuk hook: action_scheduler_run_queue, Kode eror: could_not_set, Pesan eror: Daftar kegiatan cron tidak dapat disimpan., Data: {"schedule":"every_minute","args":["WP Cron"],"interval":60}
+[28-Jul-2026 17:31:02 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function PHPMailer\PHPMailer\mail() in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php:893
+Stack trace:
+#0 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(2139): PHPMailer\PHPMailer\PHPMailer->mailPassthru()
+#1 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1853): PHPMailer\PHPMailer\PHPMailer->mailSend()
+#2 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1668): PHPMailer\PHPMailer\PHPMailer->postSend()
+#3 /home/azolatek/public_html/artikel/wp-includes/pluggable.php(628): PHPMailer\PHPMailer\PHPMailer->send()
+#4 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1543): wp_mail()
+#5 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1218): WP_Automatic_Updater->send_plugin_theme_email()
+#6 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(773): WP_Automatic_Updater->after_plugin_theme_update()
+#7 /home/azolatek/public_html/artikel/wp-includes/update.php(890): WP_Automatic_Updater->run()
+#8 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(341): wp_maybe_auto_update()
+#9 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters()
+#10 /home/azolatek/public_html/artikel/wp-includes/plugin.php(522): WP_Hook->do_action()
+#11 /home/azolatek/public_html/artikel/wp-includes/update.php(337): do_action()
+#12 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(341): wp_version_check()
+#13 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters()
+#14 /home/azolatek/public_html/artikel/wp-includes/plugin.php(570): WP_Hook->do_action()
+#15 /home/azolatek/public_html/artikel/wp-cron.php(191): do_action_ref_array()
+#16 {main}
+  thrown in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php on line 893
+[06-Aug-2026 03:45:56 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function PHPMailer\PHPMailer\mail() in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php:893
+Stack trace:
+#0 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(2139): PHPMailer\PHPMailer\PHPMailer->mailPassthru()
+#1 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1853): PHPMailer\PHPMailer\PHPMailer->mailSend()
+#2 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1668): PHPMailer\PHPMailer\PHPMailer->postSend()
+#3 /home/azolatek/public_html/artikel/wp-includes/pluggable.php(628): PHPMailer\PHPMailer\PHPMailer->send()
+#4 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1543): wp_mail()
+#5 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1218): WP_Automatic_Updater->send_plugin_theme_email()
+#6 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(773): WP_Automatic_Updater->after_plugin_theme_update()
+#7 /home/azolatek/public_html/artikel/wp-includes/update.php(890): WP_Automatic_Updater->run()
+#8 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(341): wp_maybe_auto_update()
+#9 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters()
+#10 /home/azolatek/public_html/artikel/wp-includes/plugin.php(522): WP_Hook->do_action()
+#11 /home/azolatek/public_html/artikel/wp-includes/update.php(337): do_action()
+#12 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(341): wp_version_check()
+#13 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters()
+#14 /home/azolatek/public_html/artikel/wp-includes/plugin.php(570): WP_Hook->do_action()
+#15 /home/azolatek/public_html/artikel/wp-cron.php(191): do_action_ref_array()
+#16 {main}
+  thrown in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php on line 893
+[06-Aug-2026 20:08:43 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function PHPMailer\PHPMailer\mail() in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php:893
+Stack trace:
+#0 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(2139): PHPMailer\PHPMailer\PHPMailer->mailPassthru()
+#1 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1853): PHPMailer\PHPMailer\PHPMailer->mailSend()
+#2 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1668): PHPMailer\PHPMailer\PHPMailer->postSend()
+#3 /home/azolatek/public_html/artikel/wp-includes/pluggable.php(628): PHPMailer\PHPMailer\PHPMailer->send()
+#4 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1149): wp_mail()
+#5 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(804): WP_Automatic_Updater->send_email()
+#6 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(771): WP_Automatic_Updater->after_core_update()
+#7 /home/azolatek/public_html/artikel/wp-includes/update.php(890): WP_Automatic_Updater->run()
+#8 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(341): wp_maybe_auto_update()
+#9 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters()
+#10 /home/azolatek/public_html/artikel/wp-includes/plugin.php(522): WP_Hook->do_action()
+#11 /home/azolatek/public_html/artikel/wp-includes/update.php(337): do_action()
+#12 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(341): wp_version_check()
+#13 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters()
+#14 /home/azolatek/public_html/artikel/wp-includes/plugin.php(570): WP_Hook->do_action()
+#15 /home/azolatek/public_html/artikel/wp-cron.php(191): do_action_ref_array()
+#16 {main}
+  thrown in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php on line 893
+[11-Aug-2026 17:32:28 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function PHPMailer\PHPMailer\mail() in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php:893
+Stack trace:
+#0 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(2139): PHPMailer\PHPMailer\PHPMailer->mailPassthru()
+#1 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1853): PHPMailer\PHPMailer\PHPMailer->mailSend()
+#2 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1668): PHPMailer\PHPMailer\PHPMailer->postSend()
+#3 /home/azolatek/public_html/artikel/wp-includes/pluggable.php(628): PHPMailer\PHPMailer\PHPMailer->send()
+#4 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1543): wp_mail()
+#5 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1218): WP_Automatic_Updater->send_plugin_theme_email()
+#6 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(773): WP_Automatic_Updater->after_plugin_theme_update()
+#7 /home/azolatek/public_html/artikel/wp-includes/update.php(890): WP_Automatic_Updater->run()
+#8 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(341): wp_maybe_auto_update()
+#9 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters()
+#10 /home/azolatek/public_html/artikel/wp-includes/plugin.php(522): WP_Hook->do_action()
+#11 /home/azolatek/public_html/artikel/wp-includes/update.php(337): do_action()
+#12 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(341): wp_version_check()
+#13 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters()
+#14 /home/azolatek/public_html/artikel/wp-includes/plugin.php(570): WP_Hook->do_action()
+#15 /home/azolatek/public_html/artikel/wp-cron.php(191): do_action_ref_array()
+#16 {main}
+  thrown in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php on line 893
+[12-Aug-2026 15:55:38 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function PHPMailer\PHPMailer\mail() in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php:893
+Stack trace:
+#0 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(2139): PHPMailer\PHPMailer\PHPMailer->mailPassthru()
+#1 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1853): PHPMailer\PHPMailer\PHPMailer->mailSend()
+#2 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1668): PHPMailer\PHPMailer\PHPMailer->postSend()
+#3 /home/azolatek/public_html/artikel/wp-includes/pluggable.php(628): PHPMailer\PHPMailer\PHPMailer->send()
+#4 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1149): wp_mail()
+#5 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(804): WP_Automatic_Updater->send_email()
+#6 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(771): WP_Automatic_Updater->after_core_update()
+#7 /home/azolatek/public_html/artikel/wp-includes/update.php(890): WP_Automatic_Updater->run()
+#8 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(341): wp_maybe_auto_update()
+#9 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters()
+#10 /home/azolatek/public_html/artikel/wp-includes/plugin.php(522): WP_Hook->do_action()
+#11 /home/azolatek/public_html/artikel/wp-includes/update.php(337): do_action()
+#12 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(341): wp_version_check()
+#13 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters()
+#14 /home/azolatek/public_html/artikel/wp-includes/plugin.php(570): WP_Hook->do_action()
+#15 /home/azolatek/public_html/artikel/wp-cron.php(191): do_action_ref_array()
+#16 {main}
+  thrown in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php on line 893
+[16-Aug-2026 23:46:15 UTC] Eror kegiatan penjadwalan ulang Cron untuk hook: action_scheduler_run_queue, Kode eror: could_not_set, Pesan eror: Daftar kegiatan cron tidak dapat disimpan., Data: {"schedule":"every_minute","args":["WP Cron"],"interval":60}
+[16-Aug-2026 23:46:16 UTC] Eror kegiatan penjadwalan ulang Cron untuk hook: wp_privacy_delete_old_export_files, Kode eror: could_not_set, Pesan eror: Daftar kegiatan cron tidak dapat disimpan., Data: {"schedule":"hourly","args":[],"interval":3600}
+[20-Aug-2026 13:02:10 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function PHPMailer\PHPMailer\mail() in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php:894
+Stack trace:
+#0 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(2143): PHPMailer\PHPMailer\PHPMailer->mailPassthru()
+#1 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1857): PHPMailer\PHPMailer\PHPMailer->mailSend()
+#2 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1670): PHPMailer\PHPMailer\PHPMailer->postSend()
+#3 /home/azolatek/public_html/artikel/wp-includes/pluggable.php(628): PHPMailer\PHPMailer\PHPMailer->send()
+#4 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1149): wp_mail()
+#5 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(804): WP_Automatic_Updater->send_email()
+#6 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(771): WP_Automatic_Updater->after_core_update()
+#7 /home/azolatek/public_html/artikel/wp-includes/update.php(890): WP_Automatic_Updater->run()
+#8 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(341): wp_maybe_auto_update()
+#9 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters()
+#10 /home/azolatek/public_html/artikel/wp-includes/plugin.php(522): WP_Hook->do_action()
+#11 /home/azolatek/public_html/artikel/wp-includes/update.php(337): do_action()
+#12 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(341): wp_version_check()
+#13 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters()
+#14 /home/azolatek/public_html/artikel/wp-includes/plugin.php(570): WP_Hook->do_action()
+#15 /home/azolatek/public_html/artikel/wp-cron.php(191): do_action_ref_array()
+#16 {main}
+  thrown in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php on line 894
+[26-Aug-2026 23:16:57 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function PHPMailer\PHPMailer\mail() in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php:894
+Stack trace:
+#0 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(2143): PHPMailer\PHPMailer\PHPMailer->mailPassthru()
+#1 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1857): PHPMailer\PHPMailer\PHPMailer->mailSend()
+#2 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1670): PHPMailer\PHPMailer\PHPMailer->postSend()
+#3 /home/azolatek/public_html/artikel/wp-includes/pluggable.php(628): PHPMailer\PHPMailer\PHPMailer->send()
+#4 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1543): wp_mail()
+#5 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1218): WP_Automatic_Updater->send_plugin_theme_email()
+#6 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(773): WP_Automatic_Updater->after_plugin_theme_update()
+#7 /home/azolatek/public_html/artikel/wp-includes/update.php(890): WP_Automatic_Updater->run()
+#8 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_maybe_auto_update()
+#9 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#10 /home/azolatek/public_html/artikel/wp-includes/plugin.php(523): WP_Hook->do_action()
+#11 /home/azolatek/public_html/artikel/wp-includes/update.php(337): do_action()
+#12 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_version_check()
+#13 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#14 /home/azolatek/public_html/artikel/wp-includes/plugin.php(571): WP_Hook->do_action()
+#15 /home/azolatek/public_html/artikel/wp-cron.php(191): do_action_ref_array()
+#16 {main}
+  thrown in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php on line 894
+[28-Aug-2026 00:07:50 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function PHPMailer\PHPMailer\mail() in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php:894
+Stack trace:
+#0 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(2143): PHPMailer\PHPMailer\PHPMailer->mailPassthru()
+#1 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1857): PHPMailer\PHPMailer\PHPMailer->mailSend()
+#2 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1670): PHPMailer\PHPMailer\PHPMailer->postSend()
+#3 /home/azolatek/public_html/artikel/wp-includes/pluggable.php(628): PHPMailer\PHPMailer\PHPMailer->send()
+#4 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1543): wp_mail()
+#5 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1218): WP_Automatic_Updater->send_plugin_theme_email()
+#6 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(773): WP_Automatic_Updater->after_plugin_theme_update()
+#7 /home/azolatek/public_html/artikel/wp-includes/update.php(890): WP_Automatic_Updater->run()
+#8 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_maybe_auto_update()
+#9 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#10 /home/azolatek/public_html/artikel/wp-includes/plugin.php(523): WP_Hook->do_action()
+#11 /home/azolatek/public_html/artikel/wp-includes/update.php(337): do_action()
+#12 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_version_check()
+#13 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#14 /home/azolatek/public_html/artikel/wp-includes/plugin.php(571): WP_Hook->do_action()
+#15 /home/azolatek/public_html/artikel/wp-cron.php(191): do_action_ref_array()
+#16 {main}
+  thrown in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php on line 894
+[31-Aug-2026 23:30:22 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function PHPMailer\PHPMailer\mail() in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php:894
+Stack trace:
+#0 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(2143): PHPMailer\PHPMailer\PHPMailer->mailPassthru()
+#1 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1857): PHPMailer\PHPMailer\PHPMailer->mailSend()
+#2 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1670): PHPMailer\PHPMailer\PHPMailer->postSend()
+#3 /home/azolatek/public_html/artikel/wp-includes/pluggable.php(628): PHPMailer\PHPMailer\PHPMailer->send()
+#4 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1543): wp_mail()
+#5 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1218): WP_Automatic_Updater->send_plugin_theme_email()
+#6 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(773): WP_Automatic_Updater->after_plugin_theme_update()
+#7 /home/azolatek/public_html/artikel/wp-includes/update.php(890): WP_Automatic_Updater->run()
+#8 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_maybe_auto_update()
+#9 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#10 /home/azolatek/public_html/artikel/wp-includes/plugin.php(523): WP_Hook->do_action()
+#11 /home/azolatek/public_html/artikel/wp-includes/update.php(337): do_action()
+#12 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_version_check()
+#13 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#14 /home/azolatek/public_html/artikel/wp-includes/plugin.php(571): WP_Hook->do_action()
+#15 /home/azolatek/public_html/artikel/wp-cron.php(191): do_action_ref_array()
+#16 {main}
+  thrown in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php on line 894
+[02-Sep-2026 12:25:53 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function PHPMailer\PHPMailer\mail() in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php:894
+Stack trace:
+#0 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(2143): PHPMailer\PHPMailer\PHPMailer->mailPassthru()
+#1 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1857): PHPMailer\PHPMailer\PHPMailer->mailSend()
+#2 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1670): PHPMailer\PHPMailer\PHPMailer->postSend()
+#3 /home/azolatek/public_html/artikel/wp-includes/pluggable.php(628): PHPMailer\PHPMailer\PHPMailer->send()
+#4 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1543): wp_mail()
+#5 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1218): WP_Automatic_Updater->send_plugin_theme_email()
+#6 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(773): WP_Automatic_Updater->after_plugin_theme_update()
+#7 /home/azolatek/public_html/artikel/wp-includes/update.php(890): WP_Automatic_Updater->run()
+#8 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_maybe_auto_update()
+#9 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#10 /home/azolatek/public_html/artikel/wp-includes/plugin.php(523): WP_Hook->do_action()
+#11 /home/azolatek/public_html/artikel/wp-includes/update.php(337): do_action()
+#12 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_version_check()
+#13 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#14 /home/azolatek/public_html/artikel/wp-includes/plugin.php(571): WP_Hook->do_action()
+#15 /home/azolatek/public_html/artikel/wp-cron.php(191): do_action_ref_array()
+#16 {main}
+  thrown in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php on line 894
+[08-Sep-2026 23:43:47 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function PHPMailer\PHPMailer\mail() in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php:894
+Stack trace:
+#0 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(2143): PHPMailer\PHPMailer\PHPMailer->mailPassthru()
+#1 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1857): PHPMailer\PHPMailer\PHPMailer->mailSend()
+#2 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1670): PHPMailer\PHPMailer\PHPMailer->postSend()
+#3 /home/azolatek/public_html/artikel/wp-includes/pluggable.php(628): PHPMailer\PHPMailer\PHPMailer->send()
+#4 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1543): wp_mail()
+#5 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1218): WP_Automatic_Updater->send_plugin_theme_email()
+#6 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(773): WP_Automatic_Updater->after_plugin_theme_update()
+#7 /home/azolatek/public_html/artikel/wp-includes/update.php(890): WP_Automatic_Updater->run()
+#8 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_maybe_auto_update()
+#9 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#10 /home/azolatek/public_html/artikel/wp-includes/plugin.php(523): WP_Hook->do_action()
+#11 /home/azolatek/public_html/artikel/wp-includes/update.php(337): do_action()
+#12 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_version_check()
+#13 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#14 /home/azolatek/public_html/artikel/wp-includes/plugin.php(571): WP_Hook->do_action()
+#15 /home/azolatek/public_html/artikel/wp-cron.php(191): do_action_ref_array()
+#16 {main}
+  thrown in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php on line 894
+[17-Sep-2026 20:44:01 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function PHPMailer\PHPMailer\mail() in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php:894
+Stack trace:
+#0 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(2143): PHPMailer\PHPMailer\PHPMailer->mailPassthru()
+#1 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1857): PHPMailer\PHPMailer\PHPMailer->mailSend()
+#2 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1670): PHPMailer\PHPMailer\PHPMailer->postSend()
+#3 /home/azolatek/public_html/artikel/wp-includes/pluggable.php(628): PHPMailer\PHPMailer\PHPMailer->send()
+#4 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1149): wp_mail()
+#5 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(804): WP_Automatic_Updater->send_email()
+#6 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(771): WP_Automatic_Updater->after_core_update()
+#7 /home/azolatek/public_html/artikel/wp-includes/update.php(890): WP_Automatic_Updater->run()
+#8 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_maybe_auto_update()
+#9 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#10 /home/azolatek/public_html/artikel/wp-includes/plugin.php(523): WP_Hook->do_action()
+#11 /home/azolatek/public_html/artikel/wp-includes/update.php(337): do_action()
+#12 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_version_check()
+#13 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#14 /home/azolatek/public_html/artikel/wp-includes/plugin.php(571): WP_Hook->do_action()
+#15 /home/azolatek/public_html/artikel/wp-cron.php(191): do_action_ref_array()
+#16 {main}
+  thrown in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php on line 894
+[22-Sep-2026 14:58:32 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function PHPMailer\PHPMailer\mail() in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php:894
+Stack trace:
+#0 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(2143): PHPMailer\PHPMailer\PHPMailer->mailPassthru()
+#1 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1857): PHPMailer\PHPMailer\PHPMailer->mailSend()
+#2 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1670): PHPMailer\PHPMailer\PHPMailer->postSend()
+#3 /home/azolatek/public_html/artikel/wp-includes/pluggable.php(628): PHPMailer\PHPMailer\PHPMailer->send()
+#4 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1149): wp_mail()
+#5 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(804): WP_Automatic_Updater->send_email()
+#6 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(771): WP_Automatic_Updater->after_core_update()
+#7 /home/azolatek/public_html/artikel/wp-includes/update.php(890): WP_Automatic_Updater->run()
+#8 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_maybe_auto_update()
+#9 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#10 /home/azolatek/public_html/artikel/wp-includes/plugin.php(523): WP_Hook->do_action()
+#11 /home/azolatek/public_html/artikel/wp-includes/update.php(337): do_action()
+#12 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_version_check()
+#13 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#14 /home/azolatek/public_html/artikel/wp-includes/plugin.php(571): WP_Hook->do_action()
+#15 /home/azolatek/public_html/artikel/wp-cron.php(191): do_action_ref_array()
+#16 {main}
+  thrown in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php on line 894
+[22-Sep-2026 23:39:09 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function PHPMailer\PHPMailer\mail() in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php:894
+Stack trace:
+#0 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(2143): PHPMailer\PHPMailer\PHPMailer->mailPassthru()
+#1 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1857): PHPMailer\PHPMailer\PHPMailer->mailSend()
+#2 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1670): PHPMailer\PHPMailer\PHPMailer->postSend()
+#3 /home/azolatek/public_html/artikel/wp-includes/pluggable.php(628): PHPMailer\PHPMailer\PHPMailer->send()
+#4 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1543): wp_mail()
+#5 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1218): WP_Automatic_Updater->send_plugin_theme_email()
+#6 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(773): WP_Automatic_Updater->after_plugin_theme_update()
+#7 /home/azolatek/public_html/artikel/wp-includes/update.php(890): WP_Automatic_Updater->run()
+#8 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_maybe_auto_update()
+#9 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#10 /home/azolatek/public_html/artikel/wp-includes/plugin.php(523): WP_Hook->do_action()
+#11 /home/azolatek/public_html/artikel/wp-includes/update.php(337): do_action()
+#12 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_version_check()
+#13 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#14 /home/azolatek/public_html/artikel/wp-includes/plugin.php(571): WP_Hook->do_action()
+#15 /home/azolatek/public_html/artikel/wp-cron.php(191): do_action_ref_array()
+#16 {main}
+  thrown in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php on line 894
+[06-Oct-2026 18:35:51 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function PHPMailer\PHPMailer\mail() in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php:894
+Stack trace:
+#0 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(2143): PHPMailer\PHPMailer\PHPMailer->mailPassthru()
+#1 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1857): PHPMailer\PHPMailer\PHPMailer->mailSend()
+#2 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1670): PHPMailer\PHPMailer\PHPMailer->postSend()
+#3 /home/azolatek/public_html/artikel/wp-includes/pluggable.php(628): PHPMailer\PHPMailer\PHPMailer->send()
+#4 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1149): wp_mail()
+#5 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(804): WP_Automatic_Updater->send_email()
+#6 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(771): WP_Automatic_Updater->after_core_update()
+#7 /home/azolatek/public_html/artikel/wp-includes/update.php(890): WP_Automatic_Updater->run()
+#8 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_maybe_auto_update()
+#9 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#10 /home/azolatek/public_html/artikel/wp-includes/plugin.php(523): WP_Hook->do_action()
+#11 /home/azolatek/public_html/artikel/wp-includes/update.php(337): do_action()
+#12 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_version_check()
+#13 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#14 /home/azolatek/public_html/artikel/wp-includes/plugin.php(571): WP_Hook->do_action()
+#15 /home/azolatek/public_html/artikel/wp-cron.php(191): do_action_ref_array()
+#16 {main}
+  thrown in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php on line 894
+[06-Oct-2026 23:27:39 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function PHPMailer\PHPMailer\mail() in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php:894
+Stack trace:
+#0 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(2143): PHPMailer\PHPMailer\PHPMailer->mailPassthru()
+#1 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1857): PHPMailer\PHPMailer\PHPMailer->mailSend()
+#2 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1670): PHPMailer\PHPMailer\PHPMailer->postSend()
+#3 /home/azolatek/public_html/artikel/wp-includes/pluggable.php(628): PHPMailer\PHPMailer\PHPMailer->send()
+#4 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1543): wp_mail()
+#5 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1218): WP_Automatic_Updater->send_plugin_theme_email()
+#6 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(773): WP_Automatic_Updater->after_plugin_theme_update()
+#7 /home/azolatek/public_html/artikel/wp-includes/update.php(890): WP_Automatic_Updater->run()
+#8 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_maybe_auto_update()
+#9 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#10 /home/azolatek/public_html/artikel/wp-includes/plugin.php(523): WP_Hook->do_action()
+#11 /home/azolatek/public_html/artikel/wp-includes/update.php(337): do_action()
+#12 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_version_check()
+#13 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#14 /home/azolatek/public_html/artikel/wp-includes/plugin.php(571): WP_Hook->do_action()
+#15 /home/azolatek/public_html/artikel/wp-cron.php(191): do_action_ref_array()
+#16 {main}
+  thrown in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php on line 894
+[20-Oct-2026 00:18:43 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function PHPMailer\PHPMailer\mail() in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php:894
+Stack trace:
+#0 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(2143): PHPMailer\PHPMailer\PHPMailer->mailPassthru()
+#1 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1857): PHPMailer\PHPMailer\PHPMailer->mailSend()
+#2 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1670): PHPMailer\PHPMailer\PHPMailer->postSend()
+#3 /home/azolatek/public_html/artikel/wp-includes/pluggable.php(628): PHPMailer\PHPMailer\PHPMailer->send()
+#4 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1543): wp_mail()
+#5 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1218): WP_Automatic_Updater->send_plugin_theme_email()
+#6 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(773): WP_Automatic_Updater->after_plugin_theme_update()
+#7 /home/azolatek/public_html/artikel/wp-includes/update.php(890): WP_Automatic_Updater->run()
+#8 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_maybe_auto_update()
+#9 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#10 /home/azolatek/public_html/artikel/wp-includes/plugin.php(523): WP_Hook->do_action()
+#11 /home/azolatek/public_html/artikel/wp-includes/update.php(337): do_action()
+#12 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_version_check()
+#13 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#14 /home/azolatek/public_html/artikel/wp-includes/plugin.php(571): WP_Hook->do_action()
+#15 /home/azolatek/public_html/artikel/wp-cron.php(191): do_action_ref_array()
+#16 {main}
+  thrown in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php on line 894
+[21-Oct-2026 00:33:11 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function PHPMailer\PHPMailer\mail() in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php:894
+Stack trace:
+#0 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(2143): PHPMailer\PHPMailer\PHPMailer->mailPassthru()
+#1 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1857): PHPMailer\PHPMailer\PHPMailer->mailSend()
+#2 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1670): PHPMailer\PHPMailer\PHPMailer->postSend()
+#3 /home/azolatek/public_html/artikel/wp-includes/pluggable.php(628): PHPMailer\PHPMailer\PHPMailer->send()
+#4 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1543): wp_mail()
+#5 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1218): WP_Automatic_Updater->send_plugin_theme_email()
+#6 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(773): WP_Automatic_Updater->after_plugin_theme_update()
+#7 /home/azolatek/public_html/artikel/wp-includes/update.php(890): WP_Automatic_Updater->run()
+#8 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_maybe_auto_update()
+#9 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#10 /home/azolatek/public_html/artikel/wp-includes/plugin.php(523): WP_Hook->do_action()
+#11 /home/azolatek/public_html/artikel/wp-includes/update.php(337): do_action()
+#12 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_version_check()
+#13 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#14 /home/azolatek/public_html/artikel/wp-includes/plugin.php(571): WP_Hook->do_action()
+#15 /home/azolatek/public_html/artikel/wp-cron.php(191): do_action_ref_array()
+#16 {main}
+  thrown in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php on line 894
+[28-Oct-2026 20:42:28 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function PHPMailer\PHPMailer\mail() in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php:894
+Stack trace:
+#0 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(2143): PHPMailer\PHPMailer\PHPMailer->mailPassthru()
+#1 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1857): PHPMailer\PHPMailer\PHPMailer->mailSend()
+#2 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1670): PHPMailer\PHPMailer\PHPMailer->postSend()
+#3 /home/azolatek/public_html/artikel/wp-includes/pluggable.php(628): PHPMailer\PHPMailer\PHPMailer->send()
+#4 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1149): wp_mail()
+#5 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(804): WP_Automatic_Updater->send_email()
+#6 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(771): WP_Automatic_Updater->after_core_update()
+#7 /home/azolatek/public_html/artikel/wp-includes/update.php(890): WP_Automatic_Updater->run()
+#8 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_maybe_auto_update()
+#9 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#10 /home/azolatek/public_html/artikel/wp-includes/plugin.php(523): WP_Hook->do_action()
+#11 /home/azolatek/public_html/artikel/wp-includes/update.php(337): do_action()
+#12 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_version_check()
+#13 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#14 /home/azolatek/public_html/artikel/wp-includes/plugin.php(571): WP_Hook->do_action()
+#15 /home/azolatek/public_html/artikel/wp-cron.php(191): do_action_ref_array()
+#16 {main}
+  thrown in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php on line 894
+[31-Oct-2026 02:13:50 UTC] PHP Warning:  Cannot modify header information - headers already sent in /home/azolatek/public_html/artikel/wp-includes/load.php on line 414
+[31-Oct-2026 03:31:58 UTC] Eror kegiatan penjadwalan ulang Cron untuk hook: jetpack_stats_transient_cleanup, Kode eror: invalid_schedule, Pesan eror: Jadwal event tidak ada., Data: {"schedule":"jetpack_stats_eight_hours","args":[],"interval":28800}
+[02-Nov-2026 03:09:48 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/css//1fb99fcf160bb0284c34cbba7d02032d.css): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 219
+[02-Nov-2026 03:09:48 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/css//7c9ccad9544e8c3a0ae9eb30b4b12967.css): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 219
+[02-Nov-2026 03:09:48 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/css//7c9ccad9544e8c3a0ae9eb30b4b12967.css): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 219
+[02-Nov-2026 03:09:48 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/css//c5b3c0f72ea95e296129d6acd410f352.css): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 219
+[02-Nov-2026 03:09:48 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/css//df537babfe84458c75c079bc617f621b.css): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 219
+[02-Nov-2026 03:09:48 UTC] PHP Warning:  rmdir(/home/azolatek/public_html/artikel/wp-content/litespeed/css/): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 222
+[02-Nov-2026 03:09:48 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/css//c5b3c0f72ea95e296129d6acd410f352.css): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 219
+[02-Nov-2026 03:09:48 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/css//df537babfe84458c75c079bc617f621b.css): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 219
+[02-Nov-2026 03:09:48 UTC] PHP Warning:  rmdir(/home/azolatek/public_html/artikel/wp-content/litespeed/css/): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 222
+[02-Nov-2026 03:09:48 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//1b86830aab9d5c746abc963294cef8f4.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 219
+[02-Nov-2026 03:09:48 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//1f947437595b1748b5899685a23d1419.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 219
+[02-Nov-2026 03:09:48 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//2193a88061fbd5ef9bf75e2b3fffc738.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 219
+[02-Nov-2026 03:09:48 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//3bd642ee0ecfcf1d8560b6a61e9a0332.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 219
+[02-Nov-2026 03:09:48 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//3d771f9eb68c8842f4ff9708bbb6a04b.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 219
+[02-Nov-2026 03:09:48 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//422e65a814630f15c4ef6e41194b7838.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 219
+[02-Nov-2026 03:09:48 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//6606ed84fd50ef4db51cf98a1be499d8.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 219
+[02-Nov-2026 03:09:48 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//a5dc63c3dfd0be0cbe4c5ac5bb0382e0.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 219
+[02-Nov-2026 03:09:48 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//b29360870d68258eeaa16e0e5b987b51.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 219
+[02-Nov-2026 03:09:48 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//baf07315015471df7bda37547934e016.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 219
+[02-Nov-2026 03:09:48 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//ca72e097c4da02e3606f2b456353f49a.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 219
+[02-Nov-2026 03:09:48 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//d50a659bf0d20bdf948094671cd3055b.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 219
+[02-Nov-2026 03:09:48 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//db035ff876737f00d3b65679fe8d8acf.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 219
+[02-Nov-2026 03:09:48 UTC] PHP Warning:  rmdir(/home/azolatek/public_html/artikel/wp-content/litespeed/js/): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 222
+[02-Nov-2026 03:09:48 UTC] PHP Warning:  rmdir(/home/azolatek/public_html/artikel/wp-content/litespeed/js/): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 222
+[02-Nov-2026 03:09:48 UTC] PHP Warning:  rmdir(/home/azolatek/public_html/artikel/wp-content/litespeed/js/): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 222
+[03-Nov-2026 23:33:48 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function PHPMailer\PHPMailer\mail() in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php:894
+Stack trace:
+#0 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(2143): PHPMailer\PHPMailer\PHPMailer->mailPassthru()
+#1 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1857): PHPMailer\PHPMailer\PHPMailer->mailSend()
+#2 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1670): PHPMailer\PHPMailer\PHPMailer->postSend()
+#3 /home/azolatek/public_html/artikel/wp-includes/pluggable.php(628): PHPMailer\PHPMailer\PHPMailer->send()
+#4 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1543): wp_mail()
+#5 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1218): WP_Automatic_Updater->send_plugin_theme_email()
+#6 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(773): WP_Automatic_Updater->after_plugin_theme_update()
+#7 /home/azolatek/public_html/artikel/wp-includes/update.php(890): WP_Automatic_Updater->run()
+#8 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_maybe_auto_update()
+#9 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#10 /home/azolatek/public_html/artikel/wp-includes/plugin.php(523): WP_Hook->do_action()
+#11 /home/azolatek/public_html/artikel/wp-includes/update.php(337): do_action()
+#12 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_version_check()
+#13 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#14 /home/azolatek/public_html/artikel/wp-includes/plugin.php(571): WP_Hook->do_action()
+#15 /home/azolatek/public_html/artikel/wp-cron.php(191): do_action_ref_array()
+#16 {main}
+  thrown in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php on line 894
+[04-Nov-2026 11:37:09 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function PHPMailer\PHPMailer\mail() in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php:894
+Stack trace:
+#0 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(2143): PHPMailer\PHPMailer\PHPMailer->mailPassthru()
+#1 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1857): PHPMailer\PHPMailer\PHPMailer->mailSend()
+#2 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1670): PHPMailer\PHPMailer\PHPMailer->postSend()
+#3 /home/azolatek/public_html/artikel/wp-includes/pluggable.php(628): PHPMailer\PHPMailer\PHPMailer->send()
+#4 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1543): wp_mail()
+#5 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1218): WP_Automatic_Updater->send_plugin_theme_email()
+#6 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(773): WP_Automatic_Updater->after_plugin_theme_update()
+#7 /home/azolatek/public_html/artikel/wp-includes/update.php(890): WP_Automatic_Updater->run()
+#8 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_maybe_auto_update()
+#9 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#10 /home/azolatek/public_html/artikel/wp-includes/plugin.php(523): WP_Hook->do_action()
+#11 /home/azolatek/public_html/artikel/wp-includes/update.php(337): do_action()
+#12 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_version_check()
+#13 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#14 /home/azolatek/public_html/artikel/wp-includes/plugin.php(571): WP_Hook->do_action()
+#15 /home/azolatek/public_html/artikel/wp-cron.php(191): do_action_ref_array()
+#16 {main}
+  thrown in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php on line 894
+[11-Nov-2026 00:41:52 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function PHPMailer\PHPMailer\mail() in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php:894
+Stack trace:
+#0 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(2143): PHPMailer\PHPMailer\PHPMailer->mailPassthru()
+#1 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1857): PHPMailer\PHPMailer\PHPMailer->mailSend()
+#2 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1670): PHPMailer\PHPMailer\PHPMailer->postSend()
+#3 /home/azolatek/public_html/artikel/wp-includes/pluggable.php(628): PHPMailer\PHPMailer\PHPMailer->send()
+#4 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1543): wp_mail()
+#5 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1218): WP_Automatic_Updater->send_plugin_theme_email()
+#6 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(773): WP_Automatic_Updater->after_plugin_theme_update()
+#7 /home/azolatek/public_html/artikel/wp-includes/update.php(890): WP_Automatic_Updater->run()
+#8 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_maybe_auto_update()
+#9 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#10 /home/azolatek/public_html/artikel/wp-includes/plugin.php(523): WP_Hook->do_action()
+#11 /home/azolatek/public_html/artikel/wp-includes/update.php(337): do_action()
+#12 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_version_check()
+#13 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#14 /home/azolatek/public_html/artikel/wp-includes/plugin.php(571): WP_Hook->do_action()
+#15 /home/azolatek/public_html/artikel/wp-cron.php(191): do_action_ref_array()
+#16 {main}
+  thrown in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php on line 894
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/css//7c9ccad9544e8c3a0ae9eb30b4b12967.css): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/css//df537babfe84458c75c079bc617f621b.css): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  rmdir(/home/azolatek/public_html/artikel/wp-content/litespeed/css/): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 223
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/css//ebf257f30e1b99c6cbe2ec29fedbd129.css): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  rmdir(/home/azolatek/public_html/artikel/wp-content/litespeed/css/): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 223
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  rmdir(/home/azolatek/public_html/artikel/wp-content/litespeed/css/): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 223
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//1b86830aab9d5c746abc963294cef8f4.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//1f947437595b1748b5899685a23d1419.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//2193a88061fbd5ef9bf75e2b3fffc738.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//3bd642ee0ecfcf1d8560b6a61e9a0332.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//3d771f9eb68c8842f4ff9708bbb6a04b.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//6606ed84fd50ef4db51cf98a1be499d8.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//a5dc63c3dfd0be0cbe4c5ac5bb0382e0.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//b29360870d68258eeaa16e0e5b987b51.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//baf07315015471df7bda37547934e016.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//ca72e097c4da02e3606f2b456353f49a.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//d50a659bf0d20bdf948094671cd3055b.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//db035ff876737f00d3b65679fe8d8acf.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  rmdir(/home/azolatek/public_html/artikel/wp-content/litespeed/js/): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 223
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//1b86830aab9d5c746abc963294cef8f4.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//1f947437595b1748b5899685a23d1419.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//2193a88061fbd5ef9bf75e2b3fffc738.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//3bd642ee0ecfcf1d8560b6a61e9a0332.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//3d771f9eb68c8842f4ff9708bbb6a04b.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//6606ed84fd50ef4db51cf98a1be499d8.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//a5dc63c3dfd0be0cbe4c5ac5bb0382e0.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//b29360870d68258eeaa16e0e5b987b51.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//baf07315015471df7bda37547934e016.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//ca72e097c4da02e3606f2b456353f49a.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//d50a659bf0d20bdf948094671cd3055b.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//db035ff876737f00d3b65679fe8d8acf.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  rmdir(/home/azolatek/public_html/artikel/wp-content/litespeed/js/): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 223
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//1b86830aab9d5c746abc963294cef8f4.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//1f947437595b1748b5899685a23d1419.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//2193a88061fbd5ef9bf75e2b3fffc738.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//3bd642ee0ecfcf1d8560b6a61e9a0332.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//3d771f9eb68c8842f4ff9708bbb6a04b.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//6606ed84fd50ef4db51cf98a1be499d8.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//a5dc63c3dfd0be0cbe4c5ac5bb0382e0.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//b29360870d68258eeaa16e0e5b987b51.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//baf07315015471df7bda37547934e016.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//ca72e097c4da02e3606f2b456353f49a.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//d50a659bf0d20bdf948094671cd3055b.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  unlink(/home/azolatek/public_html/artikel/wp-content/litespeed/js//db035ff876737f00d3b65679fe8d8acf.js): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 220
+[11-Nov-2026 07:56:54 UTC] PHP Warning:  rmdir(/home/azolatek/public_html/artikel/wp-content/litespeed/js/): No such file or directory in /home/azolatek/public_html/artikel/wp-content/plugins/litespeed-cache/src/file.cls.php on line 223
+[18-Nov-2026 18:34:29 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function PHPMailer\PHPMailer\mail() in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php:894
+Stack trace:
+#0 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(2143): PHPMailer\PHPMailer\PHPMailer->mailPassthru()
+#1 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1857): PHPMailer\PHPMailer\PHPMailer->mailSend()
+#2 /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php(1670): PHPMailer\PHPMailer\PHPMailer->postSend()
+#3 /home/azolatek/public_html/artikel/wp-includes/pluggable.php(628): PHPMailer\PHPMailer\PHPMailer->send()
+#4 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(1149): wp_mail()
+#5 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(804): WP_Automatic_Updater->send_email()
+#6 /home/azolatek/public_html/artikel/wp-admin/includes/class-wp-automatic-updater.php(771): WP_Automatic_Updater->after_core_update()
+#7 /home/azolatek/public_html/artikel/wp-includes/update.php(890): WP_Automatic_Updater->run()
+#8 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_maybe_auto_update()
+#9 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#10 /home/azolatek/public_html/artikel/wp-includes/plugin.php(523): WP_Hook->do_action()
+#11 /home/azolatek/public_html/artikel/wp-includes/update.php(337): do_action()
+#12 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(353): wp_version_check()
+#13 /home/azolatek/public_html/artikel/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#14 /home/azolatek/public_html/artikel/wp-includes/plugin.php(571): WP_Hook->do_action()
+#15 /home/azolatek/public_html/artikel/wp-cron.php(191): do_action_ref_array()
+#16 {main}
+  thrown in /home/azolatek/public_html/artikel/wp-includes/PHPMailer/PHPMailer.php on line 894

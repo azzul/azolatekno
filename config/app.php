@@ -55,6 +55,13 @@ return [
     'url' => env('APP_URL', 'http://localhost'),
 
     /*
+    | URL kanonik publik untuk canonical, og:url, hreflang, dan sitemap. Sengaja dipisah
+    | dari APP_URL: kalau .env lokal ikut terupload ke production, APP_URL berisi
+    | localhost dan semua canonical jadi salah. Nilai default di sini selalu domain asli.
+    */
+    'canonical_url' => rtrim(env('CANONICAL_URL', 'https://azolatekno.com'), '/'),
+
+    /*
     |--------------------------------------------------------------------------
     | Application Timezone
     |--------------------------------------------------------------------------

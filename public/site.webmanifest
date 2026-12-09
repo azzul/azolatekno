@@ -1,0 +1,36 @@
+{
+  "name": "Azolatekno",
+  "short_name": "Azolatekno",
+  "description": "Jasa Pembuatan Website, SEO Google & Solusi AI",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0B6B46",
+  "icons": [
+    {
+      "src": "/azolatekno-128x128.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "/azolatekno-152x152.png",
+      "sizes": "152x152",
+      "type": "image/png"
+    },
+    {
+      "src": "/azolatekno-180x180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/azolatekno-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/img/azolatekno-square.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

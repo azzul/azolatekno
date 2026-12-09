@@ -21,6 +21,7 @@ use Carbon\Carbon;
 
 class EtalaseKategoriResource extends Resource
 {
+    protected static bool $shouldRegisterNavigation = false;
     protected static ?string $model = EtalaseKategori::class;
 
     protected static ?string $navigationIcon = 'heroicon-s-archive-box';

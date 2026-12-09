@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class KategoriTipeResource extends Resource
 {
+    protected static bool $shouldRegisterNavigation = false;
     protected static ?string $model = KategoriTipe::class;
 
     protected static ?string $navigationIcon = 'heroicon-s-queue-list';

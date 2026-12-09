@@ -25,6 +25,7 @@
   "publisher": {
     "@type": "Organization",
     "name": "Azolatekno",
+    "sameAs": {!! json_encode(config('site.same_as'), JSON_UNESCAPED_SLASHES) !!},
     "url": "{{ url('/') }}",
     "logo": { "@type": "ImageObject", "url": "https://azolatekno.com/img/azolatekno-square.webp" }
   }

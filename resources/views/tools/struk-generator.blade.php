@@ -22,7 +22,7 @@
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IDR" },
-  "publisher": { "@type": "Organization", "name": "Azolatekno", "url": "https://azolatekno.com" }
+  "publisher": { "@type": "Organization", "name": "Azolatekno", "url": "https://azolatekno.com", "sameAs": {!! json_encode(config('site.same_as'), JSON_UNESCAPED_SLASHES) !!} }
 }
 </script>
 <script type="application/ld+json">
@@ -123,6 +123,32 @@
             </div>
         </form>
 
+                <div class="mt-8 rounded-2xl border border-brand-200 bg-brand-50/70 p-6 sm:p-7">
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div class="space-y-1">
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-800">
+                        <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/></svg>
+                        Solusi Bisnis & UMKM Solo Raya
+                    </span>
+                    <h3 class="text-base font-bold text-ink-900 sm:text-lg">
+                        Butuh Aplikasi Kasir & Website Bisnis Profesional?
+                    </h3>
+                    <p class="text-sm leading-relaxed text-ink-600">
+                        Kelola penjualan toko lebih rapi dan dapatkan lebih banyak pelanggan dari Google. Konsultasikan bersama tim Azolatekno:
+                        <a href="{{ url('/jasa-pembuatan-web-solo') }}" class="font-semibold text-brand-700 underline hover:text-brand-800">Jasa Pembuatan Website Solo</a>,
+                        <a href="{{ url('/jasa-pembuatan-aplikasi-kasir-pos') }}" class="font-semibold text-brand-700 underline hover:text-brand-800">Aplikasi Kasir POS</a>, dan
+                        <a href="{{ url('/jasa-seo-google-solo') }}" class="font-semibold text-brand-700 underline hover:text-brand-800">Jasa SEO Solo</a>.
+                    </p>
+                </div>
+                <div class="shrink-0">
+                    <a href="https://wa.me/6285129370703?text={{ rawurlencode('Halo admin Azolatekno, saya pengguna Struk Generator dan mau konsultasi pembuatan website / aplikasi kasir untuk usaha saya.') }}" target="_blank" rel="noopener" class="btn-primary inline-flex items-center gap-2 text-sm whitespace-nowrap">
+                        Konsultasi Gratis
+                        <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none"><path d="M5 10h10M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
         <p class="mt-6 text-center text-xs text-ink-400">
             Coba tools bisnis gratis lain: <a href="{{ url('/tools/invoice-generator-online-gratis-pdf') }}" class="font-medium text-brand-700">Invoice Generator</a>,
             <a href="{{ url('/tools/quotation-penawaran-harga-online-gratis') }}" class="font-medium text-brand-700">Generator Penawaran Harga</a>, dan
@@ -130,6 +156,8 @@
         </p>
     </div>
 </section>
+
+@include('tools.partials.promo-layanan-banner')
 
 <section class="bg-ink-50/60 py-16 sm:py-20">
     <div class="container-app">
@@ -171,7 +199,7 @@
     <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         @foreach ($products as $product)
             <a href="{{ url('/layanan/' . $product->slug_produk) }}" class="reveal card group flex flex-col overflow-hidden">
-                <div class="aspect-[16/10] w-full overflow-hidden bg-ink-100">
+                <div class="aspect-[40/21] w-full overflow-hidden bg-ink-100">
                     <x-product-image :product="$product" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 </div>
                 <div class="p-6">
@@ -240,3 +268,4 @@ function printRawbt() {
 }
 </script>
 @endpush
+

@@ -1,25 +1,34 @@
+@php
+    // $meta bisa null kalau baris meta_tags belum ada; jangan sampai halaman jadi error 500.
+    $meta = $meta ?? new \App\Models\MetaTag();
+    $metaTitle = $meta->title ?? 'AzolaTekno: Jasa Pembuatan Website, SEO & AI Profesional';
+    $metaDescription = 'Azolatekno membantu bisnis membangun website, SEO, optimasi AI, social media, dan branding yang mendatangkan pelanggan.';
+    $ogTitle = $meta->og_title ?? $metaTitle;
+@endphp
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="index,follow">
-    <link rel="canonical" href="{{ request()->url() }}">
-    <link rel="alternate" href="{{ request()->url() }}" hreflang="id" />
-    <title>{{ $meta->title ?? 'Default Title' }}</title>
-    <meta name="description" content="{{ $meta->description ?? '' }}">
+    <meta name="robots" content="{{ $robots ?? 'index,follow' }}">
+    <link rel="canonical" href="{{ config('app.canonical_url') . request()->getPathInfo() }}">
+    <link rel="alternate" href="{{ config('app.canonical_url') . request()->getPathInfo() }}" hreflang="id" />
+    <title>{{ $metaTitle }}</title>
+    <meta name="description" content="{{ $meta->description ?? $metaDescription }}">
     <meta name="keywords" content="{{ $meta->keywords ?? '' }}">
-    <meta property="og:title" content="{{ $meta->og_title }}">
-    <meta property="og:description" content="{{ $meta->og_description ?? '' }}">
+    <meta property="og:title" content="{{ $ogTitle }}">
+    <meta property="og:description" content="{{ $meta->og_description ?? $meta->description ?? $metaDescription }}">
     <meta property="og:image" content="{{ asset($meta->og_image ?? 'img/default-og-image.jpg') }}">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Azolatekno">
-    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:url" content="{{ config('app.canonical_url') . request()->getPathInfo() }}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ $meta->og_title }}">
-    <meta name="twitter:description" content="{{ $meta->og_description ?? '' }}">
+    <meta name="twitter:site" content="{{ config('site.twitter_handle') }}">
+    <meta name="twitter:creator" content="{{ config('site.twitter_handle') }}">
+    <meta name="twitter:title" content="{{ $ogTitle }}">
+    <meta name="twitter:description" content="{{ $meta->og_description ?? $meta->description ?? $metaDescription }}">
     <meta name="twitter:image" content="{{ asset($meta->og_image ?? 'img/default-og-image.jpg') }}">
-    <meta name="twitter:url" content="{{ url()->current() }}">
+    <meta name="twitter:url" content="{{ config('app.canonical_url') . request()->getPathInfo() }}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
@@ -29,6 +38,8 @@
     <link rel="icon" sizes="128x128" href="{{ asset('azolatekno-128x128.png') }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('azolatekno-180x180.png') }}">
     <link rel="apple-touch-icon" sizes="152x152" href="{{ asset('azolatekno-152x152.png') }}">
+    <link rel="manifest" href="{{ asset('site.webmanifest') }}">
+    <meta name="theme-color" content="#0B6B46">
     <link rel="apple-touch-icon" sizes="120x120" href="{{ asset('azolatekno-120x120.png') }}">
     <link rel="alternate" type="text/plain" href="{{ asset('llms.txt') }}" title="LLM Content Guide">
     <meta name="msapplication-TileImage" content="{{ asset('azolatekno-150x150.png') }}">
@@ -42,50 +53,7 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Jasa Pembuatan Web, SEO dan AI Solo - Azolatekno",
-  "image": "https://azolatekno.com/img/share.jpg",
-  "url": "https://azolatekno.com",
-  "logo": "https://azolatekno.com/img/logo-azolatekno.png",
-  "email": "info@azolatekno.com",
-  "telephone": "+6285129370703",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Dalon, RT 03 RW 04 Sroyo, Kec. Jaten, Kab. Karanganyar, Jawa tengah 57731",
-    "addressLocality": "Karanganyar",
-    "addressRegion": "Jawa Tengah",
-    "postalCode": "57731",
-    "addressCountry": "ID"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": -7.5451852,
-    "longitude": 110.8748674
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "5.0",
-    "reviewCount": "6"
-  },
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "telephone": "+6285129370703",
-    "contactType": "Customer Support",
-    "areaServed": "ID",
-    "availableLanguage": ["Indonesian", "English"]
-  },
-  "sameAs": [
-    "https://maps.app.goo.gl/PLLuAZZwtphEzbkM8"
-  ],
-  "priceRange": "Rp500.000 - Rp25.000.000",
-  "openingHours": [
-    "Mo-Su 08:00-22:00"
-  ]
-}
-    </script>
+    {{-- Organization, WebSite, LocalBusiness: lihat partials/schema-site (dipasang di beranda dan kontak) --}}
     @stack('json-ld')
     @stack('preload')
     <script>
@@ -100,7 +68,7 @@
 
     @stack('scripts')
 </head>
-<body class="bg-white text-ink-800">
+<body class="bg-white pb-16 text-ink-800 sm:pb-0">
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MBG4JWS"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
@@ -111,7 +79,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </main>
 
 @include('partials.site-footer')
+@include('partials.mobile-bottom-nav')
+
+<script>
+    // Affiliate Referral Tag Auto-Append for WhatsApp Links
+    (function() {
+        function getReferralCode() {
+            var match = document.cookie.match(new RegExp('(^|;\\s*)azolatekno_ref=([^;]+)'));
+            if (match) return decodeURIComponent(match[2]);
+            var params = new URLSearchParams(window.location.search);
+            return params.get('ref') || null;
+        }
+        var refCode = getReferralCode();
+        if (refCode && refCode.trim() !== '') {
+            var cleanRef = refCode.trim();
+            document.querySelectorAll('a[href*="wa.me"], a[href*="whatsapp.com"]').forEach(function(el) {
+                try {
+                    var url = new URL(el.href);
+                    var currentText = url.searchParams.get('text') || '';
+                    var tag = '[Ref: ' + cleanRef + ']';
+                    if (!currentText.includes(tag)) {
+                        url.searchParams.set('text', currentText ? currentText + ' ' + tag : tag);
+                        el.href = url.toString();
+                    }
+                } catch(e) {}
+            });
+        }
+    })();
+</script>
 
 @stack('scripts-bottom')
 </body>
 </html>
+

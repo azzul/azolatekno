@@ -21,7 +21,7 @@
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IDR" },
-  "publisher": { "@type": "Organization", "name": "Azolatekno", "url": "https://azolatekno.com" }
+  "publisher": { "@type": "Organization", "name": "Azolatekno", "url": "https://azolatekno.com", "sameAs": {!! json_encode(config('site.same_as'), JSON_UNESCAPED_SLASHES) !!} }
 }
 </script>
 <script type="application/ld+json">

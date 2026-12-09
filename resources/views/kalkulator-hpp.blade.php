@@ -21,7 +21,7 @@
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IDR" },
-  "publisher": { "@type": "Organization", "name": "Azolatekno", "url": "https://azolatekno.com" }
+  "publisher": { "@type": "Organization", "name": "Azolatekno", "url": "https://azolatekno.com", "sameAs": {!! json_encode(config('site.same_as'), JSON_UNESCAPED_SLASHES) !!} }
 }
 </script>
 <script type="application/ld+json">
@@ -156,7 +156,33 @@
                 </div>
             </div>
         @endif
-    </div>
+    
+        <div class="mt-8 rounded-2xl border border-brand-200 bg-brand-50/70 p-6 sm:p-7">
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div class="space-y-1">
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-800">
+                        <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/></svg>
+                        Solusi Pertumbuhan UMKM
+                    </span>
+                    <h3 class="text-base font-bold text-ink-900 sm:text-lg">
+                        Sudah Tahu HPP? Saatnya Pasarkan Produk Anda Secara Online!
+                    </h3>
+                    <p class="text-sm leading-relaxed text-ink-600">
+                        Tingkatkan penjualan dan jangkau pembeli di Google dengan website profesional:
+                        <a href="{{ url('/jasa-pembuatan-website-umkm') }}" class="font-semibold text-brand-700 underline hover:text-brand-800">Jasa Website UMKM</a>,
+                        <a href="{{ url('/jasa-pembuatan-website-toko-online') }}" class="font-semibold text-brand-700 underline hover:text-brand-800">Website Toko Online</a>, dan
+                        <a href="{{ url('/jasa-pembuatan-web-solo') }}" class="font-semibold text-brand-700 underline hover:text-brand-800">Jasa Web Solo</a>.
+                    </p>
+                </div>
+                <div class="shrink-0">
+                    <a href="https://wa.me/6285129370703?text={{ rawurlencode('Halo admin Azolatekno, saya mau konsultasi pembuatan website toko online / UMKM untuk bisnis saya.') }}" target="_blank" rel="noopener" class="btn-primary inline-flex items-center gap-2 text-sm whitespace-nowrap">
+                        Konsultasi Gratis
+                        <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none"><path d="M5 10h10M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+</div>
 </section>
 
 <section class="bg-ink-50/60 py-16 sm:py-20">
@@ -255,3 +281,4 @@ document.getElementById('business-type').addEventListener('change', function() {
 });
 </script>
 @endpush
+

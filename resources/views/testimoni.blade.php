@@ -16,38 +16,40 @@
 @section('content')
 
 @php
-    $testimonials = [
-        [
-            'quote' => 'Web design dan SEO-nya bagus, sekarang web perusahaan textile kami sudah di halaman 1 Google dan banyak yang top 1 Google. Orderan kain meningkat ke WhatsApp kami hariannya capai puluhan order tanpa iklan sama sekali. Dan sudah masuk rekomendasi supplier kain terbaik di ChatGPT dan AI lainnya. Keren sih, totalitas banget dengan biaya yang terjangkau.',
-            'name' => 'Altratex Group',
-            'context' => 'Group perusahaan textile di Jawa Tengah dengan 4 factory & 6 depo kain kaos',
-        ],
-        [
-            'quote' => 'Mantap. Kualitas web dan SEO-nya bagus, harga relatif murah, profesional & fast respon. Lanjutkan lur. Mantul.',
-            'name' => 'Dian Heditio',
-            'context' => 'Local Guide · Ulasan Google Maps',
-        ],
-        [
-            'quote' => 'Keren sih, konsultasi gratis dan bener-bener diarahin saran strateginya seperti apa. Jadi plong dan tau strategi ke depannya mau gimana.',
-            'name' => 'AMS Buran',
-            'context' => 'Ulasan Google Maps · 5.0 ★',
-        ],
-        [
-            'quote' => 'Saya suka banget.',
-            'name' => 'Tarmuji',
-            'context' => 'Owner, Fajar Rentcar',
-        ],
-        [
-            'quote' => 'Mantap.',
-            'name' => 'Hanifan',
-            'context' => 'Owner, Merpati Rentcar',
-        ],
-        [
-            'quote' => 'Kualitas, profesionalisme, nilai.',
-            'name' => 'Ghozi',
-            'context' => 'Klien Azolatekno',
-        ],
-    ];
+    if (empty($testimonials) || (is_countable($testimonials) && count($testimonials) === 0)) {
+        $testimonials = [
+            [
+                'quote' => 'Web design dan SEO-nya bagus, sekarang web perusahaan textile kami sudah di halaman 1 Google dan banyak yang top 1 Google. Orderan kain meningkat ke WhatsApp kami hariannya capai puluhan order tanpa iklan sama sekali. Dan sudah masuk rekomendasi supplier kain terbaik di ChatGPT dan AI lainnya. Keren sih, totalitas banget dengan biaya yang terjangkau.',
+                'name' => 'Altratex Group',
+                'context' => 'Group perusahaan textile di Jawa Tengah dengan 4 factory & 6 depo kain kaos',
+            ],
+            [
+                'quote' => 'Mantap. Kualitas web dan SEO-nya bagus, harga relatif murah, profesional & fast respon. Lanjutkan lur. Mantul.',
+                'name' => 'Dian Heditio',
+                'context' => 'Local Guide · Ulasan Google Maps',
+            ],
+            [
+                'quote' => 'Keren sih, konsultasi gratis dan bener-bener diarahin saran strateginya seperti apa. Jadi plong dan tau strategi ke depannya mau gimana.',
+                'name' => 'AMS Buran',
+                'context' => 'Ulasan Google Maps · 5.0 ★',
+            ],
+            [
+                'quote' => 'Saya suka banget.',
+                'name' => 'Tarmuji',
+                'context' => 'Owner, Fajar Rentcar',
+            ],
+            [
+                'quote' => 'Mantap.',
+                'name' => 'Hanifan',
+                'context' => 'Owner, Merpati Rentcar',
+            ],
+            [
+                'quote' => 'Kualitas, profesionalisme, nilai.',
+                'name' => 'Ghozi',
+                'context' => 'Klien Azolatekno',
+            ],
+        ];
+    }
 @endphp
 
 <section class="relative overflow-hidden bg-ink-950 pb-24 pt-36 sm:pb-28 sm:pt-44">
@@ -79,7 +81,8 @@
         @foreach ($testimonials as $i => $t)
             <div class="reveal card flex flex-col p-8" style="transition-delay: {{ ($i % 3) * 100 }}ms">
                 <span class="flex text-amber-400">
-                    @for ($s = 0; $s < 5; $s++)
+                    @php $starCount = (int) ($t['rating'] ?? 5); @endphp
+                    @for ($s = 0; $s < $starCount; $s++)
                         <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.4 5.9.7-4.3 4.1 1.1 5.9L10 14.8l-5.3 2.8 1.1-5.9L1.5 7.6l5.9-.7L10 1.5z"/></svg>
                     @endfor
                 </span>
@@ -103,7 +106,7 @@
         <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ($products as $i => $product)
                 <a href="{{ url('/layanan/' . $product->slug_produk) }}" class="reveal card group flex flex-col overflow-hidden" style="transition-delay: {{ ($i % 3) * 100 }}ms">
-                    <div class="aspect-[16/10] w-full overflow-hidden bg-ink-100">
+                    <div class="aspect-[40/21] w-full overflow-hidden bg-ink-100">
                         <x-product-image :product="$product" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                     </div>
                     <div class="p-6">

@@ -17,7 +17,9 @@ class HargaResource extends Resource
 {
     protected static ?string $model = Harga::class;
     protected static ?string $navigationIcon = 'heroicon-o-currency-dollar';
-    protected static ?string $navigationLabel = 'Harga Produk';
+    protected static ?string $navigationGroup = 'Layanan & Konten';
+    protected static ?string $navigationLabel = 'Paket & Harga';
+    protected static ?int $navigationSort = 2;
     protected static ?string $slug = 'harga';
 
     public static function form(Forms\Form $form): Forms\Form
